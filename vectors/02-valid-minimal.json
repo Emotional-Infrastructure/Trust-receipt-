@@ -1,0 +1,25 @@
+{
+  "description": "Valid receipt with signed_at omitted",
+  "expect": "pass",
+  "id": "02-valid-minimal",
+  "receipt": {
+    "content_digest": "sha-256:e5259fd1d6375672a1370aad7551c41a7077fd58a993d4af736b865ef81dd9c8",
+    "issuer_proof": {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "2026-07-a3f1",
+      "signature": "dARhEetlC0c4JzB8fDKa8IgckMBvyyR1ZqPwpXy0wvwMd2icRGE6IfcFwYDQFDPcF6q1mjwMhogdRcmcUganDQ"
+    },
+    "payload": {
+      "action": "model.deploy",
+      "actor": "agent://example/planner",
+      "inputs": {
+        "model": "example-7b",
+        "target": "production"
+      },
+      "occurred_at": "2026-07-25T11:52:41Z",
+      "outcome": "applied"
+    },
+    "spec_version": "0.1.1"
+  }
+}

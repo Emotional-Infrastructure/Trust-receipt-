@@ -1,0 +1,34 @@
+{
+  "description": "Key ordering, unicode, escapes and number formatting must canonicalize identically",
+  "expect": "pass",
+  "id": "12-canonicalization-edges",
+  "receipt": {
+    "content_digest": "sha-256:3184352dc153ff688d42f4c6c6f22247c95a55878955557d367a02dd34aa2b9c",
+    "issuer_proof": {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "2026-07-a3f1",
+      "signature": "chZfDMh9N1AczEW_Stoz9GB4hdKgrMLhgtpKC_a5cVRroFPNsWEHbQ5waVAP8sZN-O0bR9ptD7S3Bak5WEu2CA",
+      "signed_at": "2026-07-25T11:53:00Z"
+    },
+    "payload": {
+      "alpha": 1,
+      "escapes": "quote:\" backslash:\\ tab:\t newline:\n",
+      "exponent": 1e+21,
+      "negative_zero": -0.0,
+      "nested": {
+        "a": {},
+        "b": [
+          1,
+          2.5,
+          true,
+          null
+        ]
+      },
+      "small": 1e-07,
+      "unicode": "café ☃ 😀",
+      "zeta": 1.0
+    },
+    "spec_version": "0.1.1"
+  }
+}

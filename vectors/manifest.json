@@ -1,0 +1,81 @@
+{
+  "profile": "trust-receipt-issuer-auth/1",
+  "trust_store": "trust-store.json",
+  "vectors": [
+    {
+      "id": "01-valid",
+      "description": "Valid receipt, signing key present in trust store",
+      "expect": "pass"
+    },
+    {
+      "id": "02-valid-minimal",
+      "description": "Valid receipt with signed_at omitted",
+      "expect": "pass"
+    },
+    {
+      "id": "03-missing-proof",
+      "description": "No issuer_proof at all; profile must reject rather than skip",
+      "expect": "fail",
+      "failure_code": "missing_issuer_proof"
+    },
+    {
+      "id": "04-unknown-key",
+      "description": "Signature is internally valid but the key is not configured",
+      "expect": "fail",
+      "failure_code": "unknown_key"
+    },
+    {
+      "id": "05-payload-tampered",
+      "description": "Payload mutated after signing",
+      "expect": "fail",
+      "failure_code": "digest_mismatch"
+    },
+    {
+      "id": "06-signature-corrupt",
+      "description": "Signature truncated",
+      "expect": "fail",
+      "failure_code": "invalid_signature"
+    },
+    {
+      "id": "07-algorithm-mismatch",
+      "description": "Asserted algorithm differs from the trusted key's registered algorithm",
+      "expect": "fail",
+      "failure_code": "algorithm_mismatch"
+    },
+    {
+      "id": "08-algorithm-none",
+      "description": "Unregistered algorithm \"none\"; must not fall through to accepting",
+      "expect": "fail",
+      "failure_code": "unsupported_algorithm"
+    },
+    {
+      "id": "09-key-id-swapped",
+      "description": "key_id swapped to another trusted key of the same issuer",
+      "expect": "fail",
+      "failure_code": "invalid_signature"
+    },
+    {
+      "id": "10-issuer-id-swapped",
+      "description": "issuer_id swapped to another configured issuer",
+      "expect": "fail",
+      "failure_code": "invalid_signature"
+    },
+    {
+      "id": "11-embedded-public-key",
+      "description": "Receipt carries its own public key; must not be allowed to self-certify",
+      "expect": "fail",
+      "failure_code": "unknown_key"
+    },
+    {
+      "id": "12-canonicalization-edges",
+      "description": "Key ordering, unicode, escapes and number formatting must canonicalize identically",
+      "expect": "pass"
+    },
+    {
+      "id": "13-proof-transplant",
+      "description": "Proof lifted from a different receipt and attached to this payload",
+      "expect": "fail",
+      "failure_code": "digest_mismatch"
+    }
+  ]
+}

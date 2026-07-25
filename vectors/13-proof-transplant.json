@@ -1,0 +1,27 @@
+{
+  "description": "Proof lifted from a different receipt and attached to this payload",
+  "expect": "fail",
+  "failure_code": "digest_mismatch",
+  "id": "13-proof-transplant",
+  "receipt": {
+    "content_digest": "sha-256:8df193938110c2a1df84b145fb658bb59be173f1a8967c8317c043a1acda3845",
+    "issuer_proof": {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "2026-07-a3f1",
+      "signature": "T-zZba5tZlMv-90jZmHwW0xoS05Wv3BzJc57h5h82PvvLQIKTPpzDmeJPFg8qlZ0m7jeujwrwwKXXQOAnusIBg",
+      "signed_at": "2026-07-25T11:53:00Z"
+    },
+    "payload": {
+      "action": "model.deploy",
+      "actor": "agent://example/planner",
+      "inputs": {
+        "model": "example-7b",
+        "target": "production"
+      },
+      "occurred_at": "2026-07-25T11:52:41Z",
+      "outcome": "applied"
+    },
+    "spec_version": "0.1.1"
+  }
+}

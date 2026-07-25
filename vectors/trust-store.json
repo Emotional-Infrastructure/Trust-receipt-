@@ -1,0 +1,28 @@
+{
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "2026-07-a3f1",
+      "public_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg"
+    },
+    {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "2026-07-b7c2",
+      "public_key": "Kay64UG8yvCyLhqU000LxzYeUm0L_hLIl5S8kyKWbdc"
+    },
+    {
+      "algorithm": "ecdsa-p256-sha256",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "mislabelled",
+      "public_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg"
+    },
+    {
+      "algorithm": "ed25519",
+      "issuer_id": "https://other.example/trust-receipts",
+      "key_id": "2026-07-a3f1",
+      "public_key": "Kay64UG8yvCyLhqU000LxzYeUm0L_hLIl5S8kyKWbdc"
+    }
+  ]
+}

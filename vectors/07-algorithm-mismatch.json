@@ -1,0 +1,27 @@
+{
+  "description": "Asserted algorithm differs from the trusted key's registered algorithm",
+  "expect": "fail",
+  "failure_code": "algorithm_mismatch",
+  "id": "07-algorithm-mismatch",
+  "receipt": {
+    "content_digest": "sha-256:e5259fd1d6375672a1370aad7551c41a7077fd58a993d4af736b865ef81dd9c8",
+    "issuer_proof": {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "mislabelled",
+      "signature": "8H7nOhvdzVJrQLuB7xZw_isNi4tfH8hJMwwNCmF2s9Qowbtux4tk7Me8F_PVXnkvgXly5rq8zD5JkaHCXdEIBA",
+      "signed_at": "2026-07-25T11:53:00Z"
+    },
+    "payload": {
+      "action": "model.deploy",
+      "actor": "agent://example/planner",
+      "inputs": {
+        "model": "example-7b",
+        "target": "production"
+      },
+      "occurred_at": "2026-07-25T11:52:41Z",
+      "outcome": "applied"
+    },
+    "spec_version": "0.1.1"
+  }
+}
