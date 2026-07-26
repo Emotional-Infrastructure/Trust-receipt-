@@ -1,0 +1,212 @@
+[
+  [
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1",
+    "Non-Human Identity Governance Package v0.1"
+  ],
+  [
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+    "Research draft by Brittany Wright | July 25, 2026 | Candidate governance controls for AI agents, service accounts, workloads, bots, APIs, and connectors."
+  ],
+  [
+    "Package Status",
+    "Research draft",
+    "",
+    "Metric",
+    "Value",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Control Profile",
+    "21 candidate controls",
+    "",
+    "Controls",
+    "21",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Conformance Model",
+    "Class I: Identified and auditable; Class II: Controlled and revocable; Class III: Consequential-action governance",
+    "",
+    "Risks",
+    "17",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Risk Method",
+    "Likelihood × Impact using editable 1–5 scales",
+    "",
+    "Conformance Tests",
+    "28",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Primary Boundary",
+    "Identity, authentication, authorization, delegation, data/tool access, human review, execution, evidence, monitoring, and revocation",
+    "",
+    "Retail Cases",
+    "8",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Claim Boundary",
+    "This workbook does not establish legal compliance, certification, model accuracy, or system safety.",
+    "",
+    "Mapped Sources",
+    "12",
+    "",
+    "",
+    ""
+  ],
+  [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Residual Risk Level",
+    "Count",
+    "",
+    "Implementation Sequence",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  [
+    "Critical",
+    "0",
+    "",
+    "Phase",
+    "Discover",
+    "Control",
+    "Evidence",
+    "Verify"
+  ],
+  [
+    "High",
+    "1",
+    "",
+    "Focus",
+    "Inventory identities, connectors, data, tools, and owners",
+    "Bound purpose, authority, credentials, delegation, and execution",
+    "Add logs, Trust Receipts, disclosures, monitoring, revocation, and remedy",
+    "Run negative tests and reassess after material change"
+  ],
+  [
+    "Moderate",
+    "14",
+    "",
+    "Minimum Outcome",
+    "Known system boundary",
+    "Least privilege and fail-closed gates",
+    "Traceable action and accountability",
+    "Evidence-backed conformance result"
+  ],
+  [
+    "Low",
+    "2",
+    "",
+    "Next Release",
+    "Policy",
+    "Schemas",
+    "Operational workflow",
+    "Pilot and implementation guidance"
+  ],
+  [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  [
+    "Core success condition",
+    "Core success condition",
+    "Core success condition",
+    "Core success condition",
+    "Core success condition",
+    "Core success condition",
+    "Core success condition",
+    "Core success condition"
+  ],
+  [
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged."
+  ],
+  [
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged."
+  ],
+  [
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged.",
+    "An organization can produce timely evidence showing who or what acted, which authority permitted the action, what data and systems were reached, what constraints applied, whether meaningful human review occurred, what outcome followed, and how the action can be stopped, corrected, or challenged."
+  ]
+]

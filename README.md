@@ -26,6 +26,20 @@ Field names, the digest field, and the receipt shape used here are **proposals**
 They will need reconciling with the specification before any of this is
 normative. Nothing here should be read as describing a release that exists.
 
+### Also in this repository
+
+The **Non-Human Identity Governance Package** — a candidate control profile,
+three record schemas, and a conformance harness for AI agents, service
+accounts, workloads, bots, APIs, and connectors. It answers a question one
+layer up from this profile: not *did a trusted issuer sign this receipt*, but
+*was the action the receipt describes authorized, bounded, reviewed, and
+revocable in the first place*.
+
+See [`docs/nhig-package.md`](docs/nhig-package.md). The two halves meet at
+signing: the governance package's example grants and receipts are signed and
+verified with the RFC 8785 canonicalizer and Ed25519 implementation in
+`src/trust_receipt_reference/`, rather than a second copy of it.
+
 ## The gap this closes
 
 A receipt with only a content digest demonstrates integrity *relative to a

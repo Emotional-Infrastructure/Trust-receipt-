@@ -1,0 +1,169 @@
+{
+  "schema_version": "0.1",
+  "identity_id": "nhi-northstar-support-assistant-001",
+  "persistent_service_identity_id": null,
+  "parent_identity_id": null,
+  "identity_type": "ai_agent",
+  "display_name": "Customer Support Assistant",
+  "description": "Retrieves a customer's order history and drafts a reply for a human support agent to review and send.",
+  "lifecycle_status": "active",
+  "operator": {
+    "organization_id": "org-northstar-retail",
+    "organization_name": "Northstar Retail Group"
+  },
+  "provider": {
+    "organization_id": "org-example-model-provider",
+    "organization_name": "Example Model Provider",
+    "external": true,
+    "trust_status": "approved",
+    "service_name": "Hosted assistant platform",
+    "agreement_reference": "contract://northstar/vendor/EMP-2026-014"
+  },
+  "accountable_owner": {
+    "human_id": "human-cs-director-042",
+    "role": "Director, Customer Service",
+    "organization_id": "org-northstar-retail"
+  },
+  "technical_owner": {
+    "human_id": "human-platform-eng-317",
+    "role": "Staff Engineer, Agent Platform",
+    "organization_id": "org-northstar-retail"
+  },
+  "purpose": {
+    "declared_purpose": "Answer customer questions about existing orders by retrieving order records and drafting a reply for human review.",
+    "allowed_use_cases": [
+      "Look up an order the customer has identified",
+      "Summarise order status, shipping, and return eligibility",
+      "Draft a reply for a human support agent to review"
+    ],
+    "prohibited_use_cases": [
+      "Issue a refund, credit, or price adjustment",
+      "Change account, payment, or contact details",
+      "Send any message directly to a customer without human review",
+      "Use order history for marketing, segmentation, or profiling"
+    ]
+  },
+  "runtime": {
+    "environment": "production",
+    "deployment_id": "deploy-support-assistant-2026-07-21",
+    "software_version": "3.4.1",
+    "model_id": "hosted-assistant-large",
+    "model_provider": "org-example-model-provider",
+    "tool_manifest_hash": "d2f402fd356122eb5034fb58dfd683ba3f7b3e38408dd546d6568a81f16812a5",
+    "attestation_required": true,
+    "attestation_evidence_reference": "spiffe://northstar.example/attestation/support-assistant/3.4.1"
+  },
+  "credential_metadata": [
+    {
+      "credential_type": "jwt_svid",
+      "issuer": "spiffe://northstar.example/ca",
+      "audience": [
+        "spiffe://northstar.example/order-api"
+      ],
+      "issued_at": "2026-07-25T14:00:00Z",
+      "expires_at": "2026-07-25T15:00:00Z",
+      "key_id": "spire-key-2026-07",
+      "sender_constrained": true,
+      "secret_reference": "vault://northstar/kv/agents/support-assistant"
+    }
+  ],
+  "baseline_risk_tier": "R2",
+  "data_scopes": [
+    {
+      "resource_id": "orders/**",
+      "classification": "confidential",
+      "operations": [
+        "read",
+        "query"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": [
+        "health condition",
+        "protected class membership",
+        "household income"
+      ]
+    },
+    {
+      "resource_id": "crm/customers/*",
+      "classification": "confidential",
+      "operations": [
+        "read"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": [
+        "health condition",
+        "protected class membership"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "order-lookup-api",
+      "provider_id": "org-northstar-retail",
+      "allowed_operations": [
+        "get_order",
+        "search_orders"
+      ],
+      "human_confirmation_required": false
+    },
+    {
+      "tool_id": "response-drafting",
+      "provider_id": "org-example-model-provider",
+      "allowed_operations": [
+        "draft_reply"
+      ],
+      "human_confirmation_required": false
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "read",
+      "resource_pattern": "orders/**",
+      "consequential": false,
+      "human_review_required": false,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 600
+    },
+    {
+      "action": "create",
+      "resource_pattern": "support/draft_replies/*",
+      "consequential": false,
+      "human_review_required": false,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 300
+    },
+    {
+      "action": "update",
+      "resource_pattern": "orders/*/refunds",
+      "consequential": true,
+      "human_review_required": true,
+      "transaction_limit": 250,
+      "rate_limit_per_hour": 20
+    }
+  ],
+  "network_constraints": {
+    "allowed_domains": [
+      "orders.northstar.example",
+      "crm.northstar.example"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "cross_tenant_access_permitted": false
+  },
+  "human_review_policy_id": "policy://northstar/cs/human-review",
+  "lifecycle": {
+    "created_at": "2026-03-02T09:00:00Z",
+    "last_reviewed_at": "2026-07-01T09:00:00Z",
+    "next_review_at": "2026-10-01T09:00:00Z",
+    "expires_at": "2027-01-01T00:00:00Z",
+    "suspended_at": null,
+    "revoked_at": null,
+    "retired_at": null
+  },
+  "tags": [
+    "retail",
+    "customer-service",
+    "RET-01"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "0.1",
+  "grant_id": "grant-northstar-marketing-20260725-0005",
+  "subject_identity_id": "nhi-northstar-marketing-profiler-005",
+  "subject_instance_id": "inst-profiler-20260725-b60c14",
+  "delegator": {
+    "actor_type": "human",
+    "actor_id": "human-marketing-manager-355",
+    "organization_id": "org-northstar-retail",
+    "role": "Campaign Manager"
+  },
+  "authority_source": {
+    "source_type": "organizational_policy",
+    "source_reference": "policy://northstar/marketing/segmentation-authority",
+    "policy_version": "2026.04"
+  },
+  "purpose": "Build the autumn campaign segments from purchase history.",
+  "resource_scopes": [
+    {
+      "resource_id": "purchases/**",
+      "data_classification": "confidential",
+      "operations": [
+        "read",
+        "query",
+        "aggregate",
+        "infer"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "segmentation-engine",
+      "operations": [
+        "build_segment",
+        "assign_segment"
+      ]
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "infer",
+      "resource_pattern": "purchases/**",
+      "consequential": true
+    }
+  ],
+  "prohibited_actions": [
+    "export",
+    "transfer",
+    "publish"
+  ],
+  "constraints": {
+    "environments": [
+      "production"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "max_actions": 100000,
+    "rate_limit_per_hour": 500,
+    "transaction_limit": null,
+    "cross_tenant_access_permitted": false
+  },
+  "delegation": {
+    "may_delegate": false,
+    "remaining_depth": 0,
+    "parent_grant_id": null,
+    "chain_hash": "1b51b708fb0bd9662b45391caacbad41b7b08d10c85ee2c473242554610207cf"
+  },
+  "human_review": {
+    "required": false,
+    "policy_id": "policy://northstar/marketing/segment-review",
+    "trigger_conditions": [
+      "New segment definition",
+      "Segment based on a sensitive attribute"
+    ]
+  },
+  "issued_at": "2026-07-25T08:00:00Z",
+  "not_before": "2026-07-25T08:00:00Z",
+  "expires_at": "2026-07-25T16:00:00Z",
+  "status": "active",
+  "revocation": {
+    "revoked_at": null,
+    "revoked_by": null,
+    "reason_code": null
+  },
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-grants-2026-07",
+    "signature": "wHf8RL1-GFjoeTrh52z4ErghzubPX87_be3o86A-F4Yya6fAylX_pJD1jqPLm_bfEi1GxGnETRV-3i8GTLI4Cg"
+  }
+}

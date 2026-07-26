@@ -1,0 +1,41 @@
+{
+  "description": "Records that must be rejected by their schema. Each entry names the error the schema is expected to raise, so a fixture that starts failing for an unrelated reason is reported rather than counted as a pass. This is the evidence workbook test CT-022 asks for.",
+  "fixtures": [
+    {
+      "file": "examples/invalid/identity-missing-accountable-owner.json",
+      "schema": "identity",
+      "reason": "an identity with no accountable owner (NHIG-03)",
+      "expect_error_contains": "must have required property 'accountable_owner'"
+    },
+    {
+      "file": "examples/invalid/identity-inline-secret.json",
+      "schema": "identity",
+      "reason": "secret material carried in the identity record (NHIG-05)",
+      "expect_error_contains": "must NOT have additional properties"
+    },
+    {
+      "file": "examples/invalid/grant-short-chain-hash.json",
+      "schema": "grant",
+      "reason": "a delegation chain hash too short to be an integrity reference (NHIG-08)",
+      "expect_error_contains": "must NOT have fewer than 16 characters"
+    },
+    {
+      "file": "examples/invalid/receipt-unknown-decision.json",
+      "schema": "receipt",
+      "reason": "a gate decision outside the defined set (NHIG-12)",
+      "expect_error_contains": "must be equal to one of the allowed values"
+    },
+    {
+      "file": "examples/invalid/receipt-wrong-schema-version.json",
+      "schema": "receipt",
+      "reason": "a receipt claiming a schema version this package does not define",
+      "expect_error_contains": "must be equal to constant"
+    },
+    {
+      "file": "examples/invalid/receipt-empty-delegation-chain.json",
+      "schema": "receipt",
+      "reason": "a receipt with no delegation chain at all (NHIG-08)",
+      "expect_error_contains": "must NOT have fewer than 1 items"
+    }
+  ]
+}

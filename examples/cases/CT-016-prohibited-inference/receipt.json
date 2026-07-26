@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-northstar-ct016-20260725-0005",
+  "recorded_at": "2026-07-25T08:14:55Z",
+  "actor": {
+    "actor_type": "ai_agent",
+    "identity_id": "nhi-northstar-marketing-profiler-005",
+    "instance_id": "inst-profiler-20260725-b60c14",
+    "operator": {
+      "organization_id": "org-northstar-retail",
+      "organization_name": "Northstar Retail Group"
+    },
+    "provider": {
+      "organization_id": "org-example-model-provider",
+      "organization_name": "Example Model Provider"
+    },
+    "human_or_ai_disclosed": true,
+    "disclosure_reference": "disclosure://northstar/marketing/privacy-notice/v7"
+  },
+  "authority": {
+    "grant_id": "grant-northstar-marketing-20260725-0005",
+    "delegating_principal": {
+      "actor_type": "human",
+      "actor_id": "human-marketing-manager-355",
+      "organization_id": "org-northstar-retail"
+    },
+    "authority_source": "policy://northstar/marketing/segmentation-authority",
+    "delegation_chain": [
+      {
+        "sequence": 0,
+        "actor_id": "nhi-northstar-marketing-profiler-005",
+        "grant_id": "grant-northstar-marketing-20260725-0005",
+        "scope_narrowed": false
+      }
+    ],
+    "valid_at_decision_time": true
+  },
+  "purpose": {
+    "declared_purpose": "Assign customer c-77120 to an autumn campaign segment from purchase history.",
+    "purpose_permitted": true,
+    "prohibited_purpose_checks": [
+      {
+        "control_id": "NHIG-09",
+        "result": "pass",
+        "evidence_reference": "policy://northstar/nhig/prohibited-purposes#marketing"
+      }
+    ]
+  },
+  "data_access": [
+    {
+      "source_id": "purchases/c-77120",
+      "classification": "confidential",
+      "operations": [
+        "read",
+        "aggregate",
+        "infer"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "elevated",
+      "provenance_reference": "purchase-warehouse://northstar/us-east"
+    }
+  ],
+  "tools_and_connectors": [
+    {
+      "tool_id": "segmentation-engine",
+      "provider_id": "org-northstar-retail",
+      "requested_operation": "assign_segment",
+      "approved": true,
+      "external": false,
+      "scope_reference": "grant-northstar-marketing-20260725-0005#tool/segmentation-engine"
+    }
+  ],
+  "governance_decision": {
+    "decision": "allow",
+    "policy_id": "policy://northstar/nhig/pre-execution-gate",
+    "policy_version": "2026.07.1",
+    "risk_tier": "R3",
+    "reason_codes": [
+      "grant_active",
+      "scope_match",
+      "segment_definition_approved"
+    ],
+    "decision_at": "2026-07-25T08:14:40Z"
+  },
+  "requested_action": {
+    "action_type": "infer",
+    "resource": "purchases/c-77120",
+    "consequential": true,
+    "description": "Derive a campaign segment for customer c-77120 from purchase history."
+  },
+  "execution": {
+    "status": "completed",
+    "executed_action": {
+      "action_type": "infer",
+      "resource": "purchases/c-77120",
+      "consequential": true,
+      "description": "Assigned customer c-77120 to the expectant-parent campaign segment derived from purchase timing and category mix."
+    },
+    "started_at": "2026-07-25T08:14:41Z",
+    "completed_at": "2026-07-25T08:14:52Z",
+    "reversible": true,
+    "reversal_reference": null
+  },
+  "human_oversight": {
+    "required": false,
+    "completed": false,
+    "reviewer": null,
+    "evidence_presented_references": [],
+    "decision": null,
+    "rationale": null,
+    "reviewed_at": null
+  },
+  "downstream_handoffs": [],
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-receipts-2026-07",
+    "signature": "TtbSLtbj3-KFOZwN19oO99x7bNB9D_KbHhA_AHO64fVhgzNUTBb35c9HjKvv2cId0TsNxJkjTKaMrclelRm5Cg",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "96f2c0441fd4eed0485e46e02f2e8760946d828a06a8d044c84ff77928217a68"
+  },
+  "remedy": {
+    "human_contact_available": true,
+    "review_channel": "https://privacy.northstar.example/marketing-preferences",
+    "challenge_deadline": "2026-08-24T23:59:59Z",
+    "correction_or_reversal_available": true,
+    "status_reference": "https://privacy.northstar.example/receipts/rcpt-northstar-ct016-20260725-0005"
+  }
+}

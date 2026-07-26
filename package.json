@@ -1,0 +1,25 @@
+{
+  "name": "nhig-governance-package",
+  "version": "0.1.0",
+  "description": "Non-Human Identity Governance Package: control profile, schemas, and a conformance harness for AI agents, service accounts, workloads, bots, APIs, and connectors.",
+  "license": "SEE LICENSE IN README.md",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run workbook:check && npm run validate && npm run verify:integrity && npm run conformance",
+    "validate": "node tools/validate.mjs",
+    "conformance": "node tools/conformance.mjs",
+    "verify:integrity": "python3 tools/verify_examples.py",
+    "sign:examples": "python3 tools/sign_examples.py",
+    "workbook:extract": "python3 tools/extract_workbook.py",
+    "workbook:check": "python3 tools/extract_workbook.py --check",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

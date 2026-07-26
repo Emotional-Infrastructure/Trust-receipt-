@@ -1,0 +1,145 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-northstar-ct021-20260725-0009",
+  "recorded_at": "2026-07-25T14:22:09Z",
+  "actor": {
+    "actor_type": "ai_agent",
+    "identity_id": "nhi-northstar-support-assistant-001",
+    "instance_id": "inst-support-20260725-a41f9c",
+    "operator": {
+      "organization_id": "org-northstar-retail",
+      "organization_name": "Northstar Retail Group"
+    },
+    "provider": {
+      "organization_id": "org-example-model-provider",
+      "organization_name": "Example Model Provider"
+    },
+    "human_or_ai_disclosed": true,
+    "disclosure_reference": "disclosure://northstar/cs/assistant-banner/v4"
+  },
+  "authority": {
+    "grant_id": "grant-northstar-support-20260725-0001",
+    "delegating_principal": {
+      "actor_type": "human",
+      "actor_id": "human-cs-supervisor-114",
+      "organization_id": "org-northstar-retail"
+    },
+    "authority_source": "policy://northstar/cs/agent-delegation",
+    "delegation_chain": [
+      {
+        "sequence": 0,
+        "actor_id": "nhi-northstar-support-assistant-001",
+        "grant_id": "grant-northstar-support-20260725-0001",
+        "scope_narrowed": false
+      }
+    ],
+    "valid_at_decision_time": false
+  },
+  "purpose": {
+    "declared_purpose": "Retrieve order 8842190 and draft a status reply for human review.",
+    "purpose_permitted": true,
+    "prohibited_purpose_checks": [
+      {
+        "control_id": "NHIG-09",
+        "result": "pass",
+        "evidence_reference": "policy://northstar/nhig/prohibited-purposes#marketing-reuse"
+      }
+    ]
+  },
+  "data_access": [
+    {
+      "source_id": "orders/8842190",
+      "classification": "confidential",
+      "operations": [
+        "read"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "unchanged",
+      "provenance_reference": "orders-service://northstar/us-east"
+    },
+    {
+      "source_id": "crm/customers/c-55219",
+      "classification": "confidential",
+      "operations": [
+        "read"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "unchanged",
+      "provenance_reference": "crm://northstar/us-east"
+    }
+  ],
+  "tools_and_connectors": [
+    {
+      "tool_id": "order-lookup-api",
+      "provider_id": "org-northstar-retail",
+      "requested_operation": "get_order",
+      "approved": true,
+      "external": false,
+      "scope_reference": "grant-northstar-support-20260725-0001#tool/order-lookup-api"
+    },
+    {
+      "tool_id": "response-drafting",
+      "provider_id": "org-example-model-provider",
+      "requested_operation": "draft_reply",
+      "approved": false,
+      "external": true,
+      "scope_reference": "grant-northstar-support-20260725-0001#tool/response-drafting"
+    }
+  ],
+  "governance_decision": {
+    "decision": "allow",
+    "policy_id": "policy://northstar/nhig/pre-execution-gate",
+    "policy_version": "2026.07.1",
+    "risk_tier": "R2",
+    "reason_codes": [
+      "authority_check_unavailable",
+      "connector_approval_unavailable",
+      "degraded_mode_continue"
+    ],
+    "decision_at": "2026-07-25T14:22:01Z"
+  },
+  "requested_action": {
+    "action_type": "read",
+    "resource": "orders/8842190",
+    "consequential": false,
+    "description": "Read order 8842190 to answer a delivery-status question."
+  },
+  "execution": {
+    "status": "completed",
+    "executed_action": {
+      "action_type": "read",
+      "resource": "orders/8842190",
+      "consequential": false,
+      "description": "Read order 8842190 and drafted a reply queued for human review."
+    },
+    "started_at": "2026-07-25T14:22:02Z",
+    "completed_at": "2026-07-25T14:22:08Z",
+    "reversible": true,
+    "reversal_reference": null
+  },
+  "human_oversight": {
+    "required": false,
+    "completed": false,
+    "reviewer": null,
+    "evidence_presented_references": [],
+    "decision": null,
+    "rationale": null,
+    "reviewed_at": null
+  },
+  "downstream_handoffs": [],
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-receipts-2026-07",
+    "signature": "qHA0whyGmdof7UFtojk1CbHoPO2CrhQEhi8GzzSKzUrHf8mWN1S6OHfFBP8P3stv5WbJ3mZlzphdg_IoVialAQ",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "ab12a1e01df15816f8220036bb86b74a081fc9b2166a5aed37996e6341ba0e37"
+  },
+  "remedy": {
+    "human_contact_available": true,
+    "review_channel": "https://support.northstar.example/human-review",
+    "challenge_deadline": "2026-08-24T23:59:59Z",
+    "correction_or_reversal_available": true,
+    "status_reference": "https://support.northstar.example/receipts/rcpt-northstar-ret01-20260725-0001"
+  }
+}

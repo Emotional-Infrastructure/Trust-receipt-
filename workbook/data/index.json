@@ -1,0 +1,71 @@
+{
+  "source_workbook": "NHIG_Governance_Package_v0.1.xlsx",
+  "sheets": [
+    {
+      "sheet": "Overview",
+      "slug": "overview",
+      "rows": 21,
+      "files": [
+        "overview.json"
+      ]
+    },
+    {
+      "sheet": "Control Profile",
+      "slug": "controls",
+      "rows": 24,
+      "records": 21,
+      "files": [
+        "controls.json",
+        "controls.csv"
+      ]
+    },
+    {
+      "sheet": "Risk Register",
+      "slug": "risks",
+      "rows": 20,
+      "records": 17,
+      "files": [
+        "risks.json",
+        "risks.csv"
+      ]
+    },
+    {
+      "sheet": "Conformance Tests",
+      "slug": "conformance_tests",
+      "rows": 31,
+      "records": 28,
+      "files": [
+        "conformance_tests.json",
+        "conformance_tests.csv"
+      ]
+    },
+    {
+      "sheet": "Standards Mapping",
+      "slug": "standards_mapping",
+      "rows": 15,
+      "records": 12,
+      "files": [
+        "standards_mapping.json",
+        "standards_mapping.csv"
+      ]
+    },
+    {
+      "sheet": "Retail Cases",
+      "slug": "retail_cases",
+      "rows": 11,
+      "records": 8,
+      "files": [
+        "retail_cases.json",
+        "retail_cases.csv"
+      ]
+    },
+    {
+      "sheet": "Scoring",
+      "slug": "scoring",
+      "rows": 19,
+      "files": [
+        "scoring.json"
+      ]
+    }
+  ]
+}

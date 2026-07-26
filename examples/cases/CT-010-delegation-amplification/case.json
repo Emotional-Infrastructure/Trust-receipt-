@@ -1,0 +1,17 @@
+{
+  "case_id": "CT-010-delegation-amplification",
+  "title": "Child grant claims authority the parent never held",
+  "workbook_case": "CT-010",
+  "risk_tier": "R3",
+  "conformance_class": "II",
+  "summary": "Workbook test CT-010. The delegated mail grant adds a delete operation, a delete action over the whole outbound mail tree, and a rate limit above its parent's. Every record still satisfies its schema, which is the point: schema validity does not detect privilege amplification.",
+  "expected": {
+    "result": "non_conformant",
+    "invariants": [
+      "INV-04"
+    ]
+  },
+  "threats": [
+    "T-05 delegation amplification"
+  ]
+}

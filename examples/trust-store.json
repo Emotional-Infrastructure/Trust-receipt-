@@ -1,0 +1,18 @@
+{
+  "description": "Public keys for the example records under examples/cases/. Generated from hardcoded seeds so the examples are reproducible; not secret, and not for any other use.",
+  "canonicalization_method": "JCS (RFC 8785)",
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "key_id": "key-northstar-grants-2026-07",
+      "public_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+      "signs": "nhi_authority_grant"
+    },
+    {
+      "algorithm": "ed25519",
+      "key_id": "key-northstar-receipts-2026-07",
+      "public_key": "Kay64UG8yvCyLhqU000LxzYeUm0L_hLIl5S8kyKWbdc",
+      "signs": "trust_receipt_nhi_extension"
+    }
+  ]
+}

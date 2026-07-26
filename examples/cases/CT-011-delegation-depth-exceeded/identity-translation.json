@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.1",
+  "identity_id": "nhi-northstar-translation-agent-006",
+  "persistent_service_identity_id": "nhi-northstar-translation-agent-006",
+  "parent_identity_id": "nhi-northstar-mail-connector-004",
+  "identity_type": "connector",
+  "display_name": "Vendor Message Translation Agent",
+  "description": "Translates approved vendor correspondence before delivery, under a further delegated grant.",
+  "lifecycle_status": "active",
+  "operator": {
+    "organization_id": "org-northstar-retail",
+    "organization_name": "Northstar Retail Group"
+  },
+  "provider": {
+    "organization_id": "org-example-mail-provider",
+    "organization_name": "Example Mail Provider",
+    "external": true,
+    "trust_status": "conditionally_approved",
+    "service_name": "Business mail connector",
+    "agreement_reference": "contract://northstar/vendor/EML-2026-031"
+  },
+  "accountable_owner": {
+    "human_id": "human-ops-director-088",
+    "role": "Director, Business Operations",
+    "organization_id": "org-northstar-retail"
+  },
+  "technical_owner": {
+    "human_id": "human-integrations-eng-402",
+    "role": "Integration Engineer",
+    "organization_id": "org-northstar-retail"
+  },
+  "purpose": {
+    "declared_purpose": "Deliver approved vendor correspondence to external recipients.",
+    "allowed_use_cases": [
+      "Send a composed vendor message to an approved vendor contact"
+    ],
+    "prohibited_use_cases": [
+      "Send to any recipient outside the vendor contact list",
+      "Read documents beyond the message being delivered",
+      "Delegate delivery to any further identity"
+    ]
+  },
+  "runtime": {
+    "environment": "production",
+    "deployment_id": "deploy-mail-connector-2026-07-14",
+    "software_version": "0.9.6",
+    "model_id": null,
+    "model_provider": null,
+    "tool_manifest_hash": "b53d14f69aede65d3af3c7a2b95516f2c65760e9fbcbb373c531e8fc2545dd06",
+    "attestation_required": true,
+    "attestation_evidence_reference": "spiffe://northstar.example/attestation/mail-connector/0.9.6"
+  },
+  "credential_metadata": [
+    {
+      "credential_type": "oauth_access_token",
+      "issuer": "https://auth.example-mail-provider.test",
+      "audience": [
+        "https://api.example-mail-provider.test"
+      ],
+      "issued_at": "2026-07-25T11:30:00Z",
+      "expires_at": "2026-07-25T12:00:00Z",
+      "key_id": "mail-provider-key-2026-07",
+      "sender_constrained": true,
+      "secret_reference": "vault://northstar/kv/connectors/mail-connector"
+    }
+  ],
+  "baseline_risk_tier": "R3",
+  "data_scopes": [
+    {
+      "resource_id": "contacts/vendors/*",
+      "classification": "confidential",
+      "operations": [
+        "read"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": [
+        "protected class membership"
+      ]
+    },
+    {
+      "resource_id": "mail/outbound/vendors/*",
+      "classification": "internal",
+      "operations": [
+        "read",
+        "create"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": []
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "email-connector",
+      "provider_id": "org-example-mail-provider",
+      "allowed_operations": [
+        "send"
+      ],
+      "human_confirmation_required": true
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "send",
+      "resource_pattern": "mail/outbound/vendors/*",
+      "consequential": true,
+      "human_review_required": true,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 10
+    }
+  ],
+  "network_constraints": {
+    "allowed_domains": [
+      "mail.example-provider.test"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "cross_tenant_access_permitted": false
+  },
+  "human_review_policy_id": "policy://northstar/ops/external-send-review",
+  "lifecycle": {
+    "created_at": "2026-01-20T09:00:00Z",
+    "last_reviewed_at": "2026-07-10T09:00:00Z",
+    "next_review_at": "2026-10-10T09:00:00Z",
+    "expires_at": "2026-12-31T00:00:00Z",
+    "suspended_at": null,
+    "revoked_at": null,
+    "retired_at": null
+  },
+  "tags": [
+    "retail",
+    "connector",
+    "CT-011"
+  ]
+}

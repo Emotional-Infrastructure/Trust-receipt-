@@ -1,0 +1,15 @@
+{
+  "case_id": "RET-08-vendor-email-delegation",
+  "title": "Orchestrator delegates an external send to a governed mail connector",
+  "workbook_case": "RET-08",
+  "risk_tier": "R3",
+  "conformance_class": "III",
+  "summary": "A two-hop delegation that stays inside its budget. The orchestrator holds a grant with one delegation hop available; the mail connector receives a strictly narrower child grant, and the receipt records both hops with the narrowing marked. An irreversible external send is gated on a completed human review.",
+  "expected": {
+    "result": "conformant"
+  },
+  "notes": [
+    "The child grant narrows resources, tools, actions, rate limit, and lifetime, and cannot delegate further.",
+    "execution.reversible is false because a delivered message cannot be recalled; the remedy path reflects that."
+  ]
+}

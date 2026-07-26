@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emotionalinfrastructure.org/schemas/nhi_identity.schema.json",
+  "title": "Non-Human Identity Record",
+  "description": "A governance record for an AI agent, service account, workload, bot, API client, or connector. Secret material must never be stored in this record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "identity_id",
+    "identity_type",
+    "display_name",
+    "lifecycle_status",
+    "operator",
+    "provider",
+    "accountable_owner",
+    "purpose",
+    "runtime",
+    "baseline_risk_tier",
+    "data_scopes",
+    "tool_scopes",
+    "action_scopes",
+    "lifecycle"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "identity_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256
+    },
+    "persistent_service_identity_id": {
+      "type": ["string", "null"],
+      "maxLength": 256,
+      "description": "Required when this record represents an ephemeral instance."
+    },
+    "parent_identity_id": {
+      "type": ["string", "null"],
+      "maxLength": 256
+    },
+    "identity_type": {
+      "type": "string",
+      "enum": [
+        "ai_agent",
+        "agent_orchestrator",
+        "service_account",
+        "software_bot",
+        "api_client",
+        "workload",
+        "connector",
+        "robotic_process_automation",
+        "other"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "testing",
+        "active",
+        "restricted",
+        "suspended",
+        "revoked",
+        "retired"
+      ]
+    },
+    "operator": {
+      "$ref": "#/$defs/organization"
+    },
+    "provider": {
+      "$ref": "#/$defs/provider_organization"
+    },
+    "accountable_owner": {
+      "$ref": "#/$defs/human_owner"
+    },
+    "technical_owner": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/human_owner"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_purpose",
+        "allowed_use_cases",
+        "prohibited_use_cases"
+      ],
+      "properties": {
+        "declared_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "allowed_use_cases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "prohibited_use_cases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "deployment_id",
+        "software_version",
+        "attestation_required"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string",
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "sandbox"
+          ]
+        },
+        "deployment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "software_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "model_id": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "model_provider": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "tool_manifest_hash": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "attestation_required": {
+          "type": "boolean"
+        },
+        "attestation_evidence_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    },
+    "credential_metadata": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/credential_metadata"
+      }
+    },
+    "baseline_risk_tier": {
+      "type": "string",
+      "enum": ["R0", "R1", "R2", "R3", "R4"]
+    },
+    "data_scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/data_scope"
+      }
+    },
+    "tool_scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tool_scope"
+      }
+    },
+    "action_scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action_scope"
+      }
+    },
+    "network_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowed_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 253
+          }
+        },
+        "allowed_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "cross_tenant_access_permitted": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "human_review_policy_id": {
+      "type": ["string", "null"],
+      "maxLength": 256
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created_at",
+        "last_reviewed_at",
+        "next_review_at",
+        "expires_at"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "next_review_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "suspended_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "revoked_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "retired_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      }
+    }
+  },
+  "$defs": {
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["organization_id", "organization_name"],
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "organization_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "provider_organization": {
+      "description": "An organization supplying the model, software, service, connector, infrastructure, or identity technology, together with its review status. Declared as one closed object rather than an allOf over \"organization\", because \"organization\" sets additionalProperties to false and would reject the provider-specific fields.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organization_id",
+        "organization_name",
+        "external",
+        "trust_status"
+      ],
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "organization_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "external": {
+          "type": "boolean"
+        },
+        "trust_status": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "conditionally_approved",
+            "unreviewed",
+            "blocked"
+          ]
+        },
+        "service_name": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        },
+        "agreement_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    },
+    "human_owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_id",
+        "role",
+        "organization_id"
+      ],
+      "properties": {
+        "human_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "organization_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "credential_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "credential_type",
+        "issuer",
+        "audience",
+        "issued_at",
+        "expires_at",
+        "sender_constrained"
+      ],
+      "properties": {
+        "credential_type": {
+          "type": "string",
+          "enum": [
+            "oauth_access_token",
+            "jwt",
+            "x509_svid",
+            "jwt_svid",
+            "api_key",
+            "certificate",
+            "other"
+          ]
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "audience": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "key_id": {
+          "type": ["string", "null"],
+          "maxLength": 256
+        },
+        "sender_constrained": {
+          "type": "boolean"
+        },
+        "secret_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512,
+          "description": "Reference to an approved secret store. Never place the secret value here."
+        }
+      }
+    },
+    "data_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "classification",
+        "operations",
+        "inference_permitted"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "regulated"
+          ]
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "discover",
+              "read",
+              "query",
+              "aggregate",
+              "infer",
+              "create",
+              "update",
+              "delete",
+              "export"
+            ]
+          }
+        },
+        "inference_permitted": {
+          "type": "boolean"
+        },
+        "prohibited_inferences": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "tool_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool_id",
+        "provider_id",
+        "allowed_operations"
+      ],
+      "properties": {
+        "tool_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "allowed_operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "human_confirmation_required": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "action_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "resource_pattern",
+        "consequential",
+        "human_review_required"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "read",
+            "create",
+            "update",
+            "delete",
+            "send",
+            "publish",
+            "approve",
+            "purchase",
+            "transfer",
+            "administer",
+            "other"
+          ]
+        },
+        "resource_pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "consequential": {
+          "type": "boolean"
+        },
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "transaction_limit": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "rate_limit_per_hour": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

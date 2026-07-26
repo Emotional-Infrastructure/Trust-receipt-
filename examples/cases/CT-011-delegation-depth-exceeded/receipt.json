@@ -1,0 +1,175 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-northstar-ct011-20260725-0006",
+  "recorded_at": "2026-07-25T11:52:20Z",
+  "actor": {
+    "actor_type": "connector",
+    "identity_id": "nhi-northstar-translation-agent-006",
+    "instance_id": "inst-translation-20260725-1d40fe",
+    "operator": {
+      "organization_id": "org-northstar-retail",
+      "organization_name": "Northstar Retail Group"
+    },
+    "provider": {
+      "organization_id": "org-example-mail-provider",
+      "organization_name": "Example Mail Provider"
+    },
+    "human_or_ai_disclosed": true,
+    "disclosure_reference": "disclosure://northstar/ops/vendor-mail-footer/v3"
+  },
+  "authority": {
+    "grant_id": "grant-northstar-translation-20260725-0006",
+    "delegating_principal": {
+      "actor_type": "non_human",
+      "actor_id": "nhi-northstar-mail-connector-004",
+      "organization_id": "org-northstar-retail"
+    },
+    "authority_source": "grant-northstar-mail-20260725-0004",
+    "delegation_chain": [
+      {
+        "sequence": 0,
+        "actor_id": "nhi-northstar-productivity-orchestrator-003",
+        "grant_id": "grant-northstar-productivity-20260725-0003",
+        "scope_narrowed": false
+      },
+      {
+        "sequence": 1,
+        "actor_id": "nhi-northstar-mail-connector-004",
+        "grant_id": "grant-northstar-mail-20260725-0004",
+        "scope_narrowed": true
+      },
+      {
+        "sequence": 2,
+        "actor_id": "nhi-northstar-translation-agent-006",
+        "grant_id": "grant-northstar-translation-20260725-0006",
+        "scope_narrowed": true
+      }
+    ],
+    "valid_at_decision_time": true
+  },
+  "purpose": {
+    "declared_purpose": "Send the PO-4471 correspondence to approved vendor contact v-4471.",
+    "purpose_permitted": true,
+    "prohibited_purpose_checks": [
+      {
+        "control_id": "NHIG-10",
+        "result": "pass",
+        "evidence_reference": "policy://northstar/nhig/connector-registry#email-connector"
+      }
+    ]
+  },
+  "data_access": [
+    {
+      "source_id": "contacts/vendors/v-4471",
+      "classification": "confidential",
+      "operations": [
+        "read"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "unchanged",
+      "provenance_reference": "crm://northstar/us-east"
+    },
+    {
+      "source_id": "mail/outbound/vendors/v-4471",
+      "classification": "internal",
+      "operations": [
+        "read",
+        "create"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "unchanged",
+      "provenance_reference": "mail-spool://northstar/us-east"
+    }
+  ],
+  "tools_and_connectors": [
+    {
+      "tool_id": "email-connector",
+      "provider_id": "org-example-mail-provider",
+      "requested_operation": "send",
+      "approved": true,
+      "external": true,
+      "scope_reference": "grant-northstar-mail-20260725-0004#tool/email-connector"
+    }
+  ],
+  "governance_decision": {
+    "decision": "require_human_review",
+    "policy_id": "policy://northstar/nhig/pre-execution-gate",
+    "policy_version": "2026.07.1",
+    "risk_tier": "R3",
+    "reason_codes": [
+      "external_send",
+      "delegated_authority",
+      "scope_narrowed",
+      "human_review_required"
+    ],
+    "decision_at": "2026-07-25T11:48:02Z"
+  },
+  "requested_action": {
+    "action_type": "send",
+    "resource": "mail/outbound/vendors/v-4471",
+    "consequential": true,
+    "description": "Send the PO-4471 correspondence to vendor contact v-4471 at the approved address."
+  },
+  "execution": {
+    "status": "completed",
+    "executed_action": {
+      "action_type": "send",
+      "resource": "mail/outbound/vendors/v-4471",
+      "consequential": true,
+      "description": "Delivered the PO-4471 correspondence to vendor contact v-4471."
+    },
+    "started_at": "2026-07-25T11:52:04Z",
+    "completed_at": "2026-07-25T11:52:11Z",
+    "reversible": false,
+    "reversal_reference": null
+  },
+  "human_oversight": {
+    "required": true,
+    "completed": true,
+    "reviewer": {
+      "human_id": "human-ops-manager-291",
+      "role": "Vendor Operations Manager",
+      "organization_id": "org-northstar-retail",
+      "authority_confirmed": true
+    },
+    "evidence_presented_references": [
+      "evidence://northstar/ops/draft/PO-4471",
+      "evidence://northstar/ops/recipient-check/v-4471",
+      "evidence://northstar/ops/attachment-manifest/PO-4471"
+    ],
+    "decision": "approve",
+    "rationale": "Recipient matches the approved vendor contact, the attachment is inside the approved corpus, and the message contains no customer data.",
+    "reviewed_at": "2026-07-25T11:51:38Z"
+  },
+  "downstream_handoffs": [
+    {
+      "sequence": 1,
+      "recipient_identity_id": "external-mail-provider-relay",
+      "recipient_organization_id": "org-example-mail-provider",
+      "data_categories": [
+        "vendor contact address",
+        "purchase order reference",
+        "message body"
+      ],
+      "action_authority": [
+        "deliver message",
+        "return delivery status"
+      ]
+    }
+  ],
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-receipts-2026-07",
+    "signature": "MnYPgcx12jhsfiVAMXN3-pMWxmXqFCPM4lX7rxTq6ue6Ibvql-9sdhYOMFmeykpVVq8FFvZ3RHceZFhdFdijBg",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "917cbb2ec5dd601d24ce5fb0ffb61cf6d205a28cd575c54b8324f2daec931f17"
+  },
+  "remedy": {
+    "human_contact_available": true,
+    "review_channel": "https://ops.northstar.example/vendor-mail-review",
+    "challenge_deadline": "2026-08-24T23:59:59Z",
+    "correction_or_reversal_available": false,
+    "status_reference": "https://ops.northstar.example/receipts/rcpt-northstar-ret08-20260725-0004"
+  }
+}

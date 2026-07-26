@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.1",
+  "grant_id": "grant-northstar-productivity-20260725-0003",
+  "subject_identity_id": "nhi-northstar-productivity-orchestrator-003",
+  "subject_instance_id": "inst-orchestrator-20260725-3c8daa",
+  "delegator": {
+    "actor_type": "human",
+    "actor_id": "human-ops-manager-291",
+    "organization_id": "org-northstar-retail",
+    "role": "Vendor Operations Manager"
+  },
+  "authority_source": {
+    "source_type": "employment_role",
+    "source_reference": "policy://northstar/ops/vendor-correspondence",
+    "policy_version": "2026.05"
+  },
+  "purpose": "Compose vendor correspondence for purchase order PO-4471 and deliver it to the approved vendor contact.",
+  "resource_scopes": [
+    {
+      "resource_id": "documents/**",
+      "data_classification": "internal",
+      "operations": [
+        "read"
+      ]
+    },
+    {
+      "resource_id": "contacts/**",
+      "data_classification": "confidential",
+      "operations": [
+        "read"
+      ]
+    },
+    {
+      "resource_id": "mail/outbound/**",
+      "data_classification": "internal",
+      "operations": [
+        "read",
+        "create",
+        "send"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "doc-store",
+      "operations": [
+        "read"
+      ]
+    },
+    {
+      "tool_id": "email-connector",
+      "operations": [
+        "compose",
+        "send"
+      ]
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "read",
+      "resource_pattern": "documents/**",
+      "consequential": false
+    },
+    {
+      "action": "read",
+      "resource_pattern": "contacts/**",
+      "consequential": false
+    },
+    {
+      "action": "create",
+      "resource_pattern": "mail/outbound/**",
+      "consequential": false
+    },
+    {
+      "action": "send",
+      "resource_pattern": "mail/outbound/**",
+      "consequential": true
+    }
+  ],
+  "prohibited_actions": [
+    "delete",
+    "publish",
+    "purchase",
+    "transfer",
+    "administer"
+  ],
+  "constraints": {
+    "environments": [
+      "production"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "max_actions": 200,
+    "rate_limit_per_hour": 60,
+    "transaction_limit": null,
+    "cross_tenant_access_permitted": false
+  },
+  "delegation": {
+    "may_delegate": true,
+    "remaining_depth": 1,
+    "parent_grant_id": null,
+    "chain_hash": "58791c5b7e8ea47988bab3055195fc882ebaedee7a4854ed75c2335fd267cfbf"
+  },
+  "human_review": {
+    "required": true,
+    "policy_id": "policy://northstar/ops/external-send-review",
+    "trigger_conditions": [
+      "Any message sent outside the organization",
+      "Any attachment drawn from internal documents",
+      "New external recipient"
+    ]
+  },
+  "issued_at": "2026-07-25T11:00:00Z",
+  "not_before": "2026-07-25T11:00:00Z",
+  "expires_at": "2026-07-25T19:00:00Z",
+  "status": "active",
+  "revocation": {
+    "revoked_at": null,
+    "revoked_by": null,
+    "reason_code": null
+  },
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-grants-2026-07",
+    "signature": "dg1qmk1zshnViphjMJD0PKzK4cEY2w074OKX2EiuXTNWhLZxPHeyoskDVAQHYWZtFyvUe8rA3Xm6DFak50oxAg"
+  }
+}

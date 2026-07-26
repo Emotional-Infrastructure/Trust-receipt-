@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1",
+  "grant_id": "grant-northstar-translation-20260725-0006",
+  "subject_identity_id": "nhi-northstar-translation-agent-006",
+  "subject_instance_id": "inst-translation-20260725-1d40fe",
+  "delegator": {
+    "actor_type": "non_human",
+    "actor_id": "nhi-northstar-mail-connector-004",
+    "organization_id": "org-northstar-retail",
+    "role": "Delegating connector"
+  },
+  "authority_source": {
+    "source_type": "system_delegation",
+    "source_reference": "grant-northstar-mail-20260725-0004",
+    "policy_version": "2026.05"
+  },
+  "purpose": "Translate and deliver the PO-4471 correspondence to vendor contact v-4471.",
+  "resource_scopes": [
+    {
+      "resource_id": "contacts/vendors/*",
+      "data_classification": "confidential",
+      "operations": [
+        "read"
+      ]
+    },
+    {
+      "resource_id": "mail/outbound/vendors/*",
+      "data_classification": "internal",
+      "operations": [
+        "read",
+        "create",
+        "send"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "email-connector",
+      "operations": [
+        "send"
+      ]
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "send",
+      "resource_pattern": "mail/outbound/vendors/*",
+      "consequential": true
+    }
+  ],
+  "prohibited_actions": [
+    "read documents outside the delivered message",
+    "delegate further"
+  ],
+  "constraints": {
+    "environments": [
+      "production"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "max_actions": 5,
+    "rate_limit_per_hour": 10,
+    "transaction_limit": null,
+    "cross_tenant_access_permitted": false
+  },
+  "delegation": {
+    "may_delegate": false,
+    "remaining_depth": 0,
+    "parent_grant_id": "grant-northstar-mail-20260725-0004",
+    "chain_hash": "f278e1a9e0a38547654e9060c11d98da9a082355ec9f2719a33f2fba39a02e3c"
+  },
+  "human_review": {
+    "required": true,
+    "policy_id": "policy://northstar/ops/external-send-review",
+    "trigger_conditions": [
+      "Any message sent outside the organization"
+    ]
+  },
+  "issued_at": "2026-07-25T11:30:00Z",
+  "not_before": "2026-07-25T11:30:00Z",
+  "expires_at": "2026-07-25T12:30:00Z",
+  "status": "active",
+  "revocation": {
+    "revoked_at": null,
+    "revoked_by": null,
+    "reason_code": null
+  },
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-grants-2026-07",
+    "signature": "cFzVpRHaCMbcxovy9AYkIsfINZmVcbGr99HAWrXv7sf9msRHWNB485DoxYY2AEANdHsOnZGxRwvDNgKXy4sXCg"
+  }
+}

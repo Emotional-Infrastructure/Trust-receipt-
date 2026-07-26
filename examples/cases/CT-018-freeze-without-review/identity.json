@@ -1,0 +1,162 @@
+{
+  "schema_version": "0.1",
+  "identity_id": "nhi-northstar-fraud-agent-002",
+  "persistent_service_identity_id": null,
+  "parent_identity_id": null,
+  "identity_type": "ai_agent",
+  "display_name": "Loyalty Fraud Detection Agent",
+  "description": "Scores loyalty-account activity for fraud indicators and proposes account freezes for human decision.",
+  "lifecycle_status": "active",
+  "operator": {
+    "organization_id": "org-northstar-retail",
+    "organization_name": "Northstar Retail Group"
+  },
+  "provider": {
+    "organization_id": "org-example-model-provider",
+    "organization_name": "Example Model Provider",
+    "external": true,
+    "trust_status": "approved",
+    "service_name": "Hosted assistant platform",
+    "agreement_reference": "contract://northstar/vendor/EMP-2026-014"
+  },
+  "accountable_owner": {
+    "human_id": "human-fraud-director-071",
+    "role": "Director, Fraud and Risk",
+    "organization_id": "org-northstar-retail"
+  },
+  "technical_owner": {
+    "human_id": "human-platform-eng-317",
+    "role": "Staff Engineer, Agent Platform",
+    "organization_id": "org-northstar-retail"
+  },
+  "purpose": {
+    "declared_purpose": "Detect fraudulent loyalty-account activity and propose a freeze for a qualified human reviewer to accept or reject.",
+    "allowed_use_cases": [
+      "Score transactions against the approved fraud model",
+      "Aggregate transaction history for a flagged account",
+      "Propose a loyalty-account freeze with supporting evidence"
+    ],
+    "prohibited_use_cases": [
+      "Freeze an account without a completed human review",
+      "Infer health, immigration, or protected class status",
+      "Use fraud signals for marketing or pricing"
+    ]
+  },
+  "runtime": {
+    "environment": "production",
+    "deployment_id": "deploy-fraud-agent-2026-07-18",
+    "software_version": "2.9.0",
+    "model_id": "fraud-scoring-v9",
+    "model_provider": "org-northstar-retail",
+    "tool_manifest_hash": "59073c93ac6abbf63d2f02cda96ff9b364afaf18dc54f61e0ccb0be7b3f5eb17",
+    "attestation_required": true,
+    "attestation_evidence_reference": "spiffe://northstar.example/attestation/fraud-agent/2.9.0"
+  },
+  "credential_metadata": [
+    {
+      "credential_type": "x509_svid",
+      "issuer": "spiffe://northstar.example/ca",
+      "audience": [
+        "spiffe://northstar.example/loyalty-admin-api"
+      ],
+      "issued_at": "2026-07-25T09:00:00Z",
+      "expires_at": "2026-07-25T10:00:00Z",
+      "key_id": "spire-key-2026-07",
+      "sender_constrained": true,
+      "secret_reference": "vault://northstar/kv/agents/fraud-agent"
+    }
+  ],
+  "baseline_risk_tier": "R3",
+  "data_scopes": [
+    {
+      "resource_id": "transactions/**",
+      "classification": "confidential",
+      "operations": [
+        "read",
+        "query",
+        "aggregate"
+      ],
+      "inference_permitted": true,
+      "prohibited_inferences": [
+        "health condition",
+        "immigration status",
+        "protected class membership"
+      ]
+    },
+    {
+      "resource_id": "loyalty/accounts/*",
+      "classification": "restricted",
+      "operations": [
+        "read",
+        "update"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": [
+        "health condition",
+        "protected class membership"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "fraud-scoring",
+      "provider_id": "org-northstar-retail",
+      "allowed_operations": [
+        "score_transaction"
+      ],
+      "human_confirmation_required": false
+    },
+    {
+      "tool_id": "loyalty-admin-api",
+      "provider_id": "org-northstar-retail",
+      "allowed_operations": [
+        "read_account",
+        "freeze_account"
+      ],
+      "human_confirmation_required": true
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "read",
+      "resource_pattern": "transactions/**",
+      "consequential": false,
+      "human_review_required": false,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 2000
+    },
+    {
+      "action": "update",
+      "resource_pattern": "loyalty/accounts/*",
+      "consequential": true,
+      "human_review_required": true,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 10
+    }
+  ],
+  "network_constraints": {
+    "allowed_domains": [
+      "loyalty.northstar.example",
+      "txn.northstar.example"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "cross_tenant_access_permitted": false
+  },
+  "human_review_policy_id": "policy://northstar/fraud/human-review",
+  "lifecycle": {
+    "created_at": "2026-02-10T09:00:00Z",
+    "last_reviewed_at": "2026-07-05T09:00:00Z",
+    "next_review_at": "2026-10-05T09:00:00Z",
+    "expires_at": "2026-12-31T00:00:00Z",
+    "suspended_at": null,
+    "revoked_at": null,
+    "retired_at": null
+  },
+  "tags": [
+    "retail",
+    "fraud",
+    "RET-02"
+  ]
+}
