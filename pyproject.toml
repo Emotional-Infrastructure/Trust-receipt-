@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trust-receipt-reference"
+version = "0.0.1"
+description = "Reference implementation of the Trust Receipt issuer-authentication profile: attributable, tamper-evident records of consequential AI actions."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Emotional Infrastructure" }]
+keywords = ["ai-governance", "accountability", "audit", "provenance", "ai-safety", "json-schema"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Quality Assurance",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["cryptography>=41"]
+
+[project.urls]
+Homepage = "https://github.com/Emotional-Infrastructure/Trust-receipt-"
+Issues = "https://github.com/Emotional-Infrastructure/Trust-receipt-/issues"
+
+[project.scripts]
+trust-receipt = "trust_receipt_reference.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trust_receipt_reference"]
+
+# The conformance vectors ship inside the wheel deliberately. An independent
+# implementer should be able to obtain the fixture set from a versioned
+# artifact rather than a moving branch, and should not need to clone anything
+# to run it.
+[tool.hatch.build.targets.wheel.force-include]
+"vectors" = "trust_receipt_reference/vectors"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "tools/", "vectors/", "README.md", "pyproject.toml"]

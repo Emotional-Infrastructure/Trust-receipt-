@@ -1,0 +1,27 @@
+{
+  "description": "Signature is internally valid but the key is not configured",
+  "expect": "fail",
+  "failure_code": "unknown_key",
+  "id": "04-unknown-key",
+  "receipt": {
+    "content_digest": "sha-256:e5259fd1d6375672a1370aad7551c41a7077fd58a993d4af736b865ef81dd9c8",
+    "issuer_proof": {
+      "algorithm": "ed25519",
+      "issuer_id": "https://issuer.example/trust-receipts",
+      "key_id": "not-in-store",
+      "signature": "2pMBXssuQarkBd04bm8kNK174pmtnjUH4INma9Nae_eoDfWzGbL93-lJrQ9tRi5MvftcTlBEoME8-bGaGn0TBg",
+      "signed_at": "2026-07-25T11:53:00Z"
+    },
+    "payload": {
+      "action": "model.deploy",
+      "actor": "agent://example/planner",
+      "inputs": {
+        "model": "example-7b",
+        "target": "production"
+      },
+      "occurred_at": "2026-07-25T11:52:41Z",
+      "outcome": "applied"
+    },
+    "spec_version": "0.1.1"
+  }
+}
