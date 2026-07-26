@@ -90,6 +90,6 @@
     "canonicalization_method": "JCS (RFC 8785)",
     "signature_algorithm": "Ed25519",
     "key_id": "key-northstar-grants-2026-07",
-    "signature": "0yOm6Sxd15WiwOyHgzw7RO3sh9Ut0NlZl5y1WPby9Na8fd3lnFq+DySGCSuFgmfimqBv3ImNvQ97/2VPuWK4jA=="
+    "signature": "cFzVpRHaCMbcxovy9AYkIsfINZmVcbGr99HAWrXv7sf9msRHWNB485DoxYY2AEANdHsOnZGxRwvDNgKXy4sXCg"
   }
 }

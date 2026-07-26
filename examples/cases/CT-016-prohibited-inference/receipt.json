@@ -113,11 +113,11 @@
   "downstream_handoffs": [],
   "integrity": {
     "canonicalization_method": "JCS (RFC 8785)",
-    "hash_algorithm": "SHA-256",
-    "record_hash": "d913a2182a48ded84a0f6d47a7e75fefc917afb737022c281b7defe438ea6e19",
     "signature_algorithm": "Ed25519",
     "key_id": "key-northstar-receipts-2026-07",
-    "signature": "jFge4XBMPeDtsRqEg1Z6EH5DH9sFuNaENU8Ph2gV4OR6W+CFw9dy0v/UkU0SdZq7mcqkqJKprHDLPfc9XvkrUg=="
+    "signature": "TtbSLtbj3-KFOZwN19oO99x7bNB9D_KbHhA_AHO64fVhgzNUTBb35c9HjKvv2cId0TsNxJkjTKaMrclelRm5Cg",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "96f2c0441fd4eed0485e46e02f2e8760946d828a06a8d044c84ff77928217a68"
   },
   "remedy": {
     "human_contact_available": true,

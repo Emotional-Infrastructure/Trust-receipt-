@@ -68,16 +68,26 @@ example records against the schema does, on the first record.
   the consistency between the workbook data and the control profile prose
   (control ids and titles, conformance class membership against section 11,
   cross-references, risk-to-threat numbering).
-- **CI** (`.github/workflows/ci.yml`) — runs the full build on push and pull
-  request.
+- **Example signing** (`tools/sign_examples.py`, `tools/verify_examples.py`,
+  `examples/trust-store.json`) — the example grants and receipts carry real
+  Ed25519 signatures over the RFC 8785 canonical form of a signing object
+  binding content digest, algorithm, key id, and record type. Canonicalization
+  reuses `src/trust_receipt_reference/jcs.py` rather than a second
+  implementation. Verification fails closed with a distinct code per failure;
+  `tests/test_example_integrity.py` exercises each. Signing is deterministic
+  from fixed seeds, so CI can assert a byte-identical re-signing.
+- **CI** (`.github/workflows/governance-package.yml`) — runs the full build on
+  push and pull request, separately from the reference implementation's
+  `ci.yml`.
 
 ### Not addressed
 
 These remain open from the v0.1 next-release list and are not attempted here:
 
-- Cryptographic signing and canonicalization profiles for grants and receipts.
-  Integrity blocks in the examples are well-formed but illustrative; the
-  harness checks their shape, not their cryptography.
+- Reconciling the two integrity models in this repository. The
+  issuer-authentication profile binds keys by `(issuer_id, key_id)`; the v0.1
+  `integrity` block has no issuer field and is a closed schema, so example
+  signing binds by `key_id` alone. The stronger binding is the right one.
 - Revocation propagation objectives and operational metrics.
 - Evidence retention, privacy, and deletion rules by data class and jurisdiction.
 - Independent technical, privacy, accessibility, legal, and human-factors review.

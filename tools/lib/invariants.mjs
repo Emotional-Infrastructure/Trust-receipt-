@@ -427,6 +427,11 @@ const INVARIANTS = [
     id: "INV-07",
     title: "No unlogged consequential action",
     controls: ["NHIG-15", "NHIG-19"],
+    // Structural checks only: that a receipt exists, is internally ordered,
+    // carries a well-formed integrity block, and offers a remedy path. The
+    // signature itself is checked cryptographically by
+    // tools/verify_examples.py, which reuses the RFC 8785 canonicalizer from
+    // src/trust_receipt_reference rather than reimplementing it here.
     check({ receipt }) {
       const findings = [];
       const { integrity, remedy, requested_action: requested } = receipt;

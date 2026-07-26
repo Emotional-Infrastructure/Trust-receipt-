@@ -25,13 +25,13 @@ safe.
 ## Quick start
 
 ```bash
+pip install -e .       # the reference implementation, used for example signing
 npm install
-npm run build     # workbook check, schema validation, conformance run
-npm test          # 116 checks
+npm run build          # workbook check, schemas, integrity, conformance
+npm test               # 116 checks
 ```
 
-Requires Node 20+ and Python 3 (standard library only — the workbook extractor
-has no third-party dependencies).
+Requires Node 20+ and Python 3.9+.
 
 ## What is here
 
@@ -40,13 +40,17 @@ has no third-party dependencies).
 | `docs/NHIG_Control_Profile_v0.1.md` | The normative profile: identity model, threat model, 21 controls, three conformance classes, standards mapping |
 | `docs/Non-Human_Identity_Governance_Research_Workstream.md` | The research workstream this package came out of |
 | `docs/NHIG_Package_Overview_v0.1.md` | The v0.1 package overview as released |
-| `docs/CHANGELOG.md` | What this repository adds, and one schema correction |
+| `docs/CHANGELOG.md` | What the harness adds, and one schema correction |
 | `schemas/` | The three record schemas (JSON Schema 2020-12) |
 | `workbook/` | The operational workbook, plus `workbook/data/` as JSON and CSV |
 | `examples/cases/` | Nine worked cases, each declaring the outcome the harness must reach |
 | `examples/invalid/` | Records that must be rejected, with the expected error |
-| `tools/` | Extraction, schema validation, and the conformance engine |
-| `test/` | Test suite |
+| `examples/trust-store.json` | Public keys for the example signatures |
+| `tools/extract_workbook.py` | Workbook to JSON and CSV |
+| `tools/validate.mjs` | Meta-schema and record validation |
+| `tools/conformance.mjs`, `tools/lib/` | The governance invariant engine |
+| `tools/sign_examples.py`, `tools/verify_examples.py` | Example signing and verification |
+| `test/`, `tests/test_example_integrity.py` | Test suites |
 
 ## The four records
 
@@ -153,6 +157,51 @@ match section 11, every test, risk, standard, and retail case must reference
 controls that exist, every control must be covered by a test, and risk-to-threat
 numbering must stay aligned.
 
+## Integrity
+
+The example grants and receipts are really signed. Each record's `integrity`
+block carries an Ed25519 signature over the RFC 8785 canonical form of a
+signing object that binds the record's content digest to the signing
+algorithm, the key id, and the record type:
+
+```json
+{
+  "canonicalization_method": "JCS (RFC 8785)",
+  "content_digest": "sha-256:<hex over JCS(record without its integrity block)>",
+  "key_id": "key-northstar-receipts-2026-07",
+  "record_type": "trust_receipt_nhi_extension",
+  "signature_algorithm": "Ed25519"
+}
+```
+
+The canonicalizer is `src/trust_receipt_reference/jcs.py` — the same one the
+issuer-authentication profile uses. A second copy would be a second set of
+number-formatting and key-ordering bugs.
+
+```bash
+npm run sign:examples      # re-sign after editing an example
+npm run verify:integrity   # verify every example, failing closed
+```
+
+Algorithm, key id, and record type sit *inside* the signed bytes so an attacker
+editing unsigned bytes cannot steer the verifier's algorithm choice, point it
+at another key, or replay a grant's proof onto a receipt. Verification rejects
+with a distinct code per failure — `digest_mismatch`, `invalid_signature`,
+`unknown_key`, `record_type_mismatch`, `unsupported_algorithm`,
+`unsupported_canonicalization`, `missing_integrity`, `malformed_integrity` —
+because "rejected for the right reason" and "rejected by accident" are
+different results. `tests/test_example_integrity.py` exercises each one.
+
+Signing is deterministic from fixed seeds, so re-signing produces a
+byte-identical tree and CI asserts it. The keys exist to make the examples
+reproducible; they are not secret and must not be used for anything.
+
+**Open:** this binds keys by `key_id` alone. The issuer-authentication profile
+binds by `(issuer_id, key_id)`, which is the stronger form — an attacker who
+controls an issuer identifier must not thereby control which key it resolves
+to. The v0.1 `integrity` block has no issuer field and is a closed schema, so
+reconciling the two integrity models is still to do.
+
 ## Conformance classes
 
 - **Class I — Identified and auditable.** Unique identity, owner, inventory,
@@ -171,11 +220,16 @@ establish legal compliance, fairness, model accuracy, or overall safety.
 
 ## Known limits
 
-- Integrity blocks in the examples are well-formed but illustrative. The
-  package has no signing or canonicalization profile yet, so the harness checks
-  the shape of a digest and signature, not their cryptography.
+- Signatures bind by `key_id` only, not `(issuer_id, key_id)` — see
+  [Integrity](#integrity). The two integrity models in this repository are not
+  yet reconciled.
+- A verified signature is attribution, not non-repudiation. It shows a key the
+  verifier already trusted signed this record. It does not establish when that
+  happened, that the key was uncompromised, or that sibling records were not
+  suppressed.
 - The harness reads records. It cannot observe whether a real system produced
-  them honestly.
+  them honestly — a signed receipt attests to who recorded a claim, not to the
+  claim being true.
 - Several invariants are only partly mechanizable. Whether human oversight was
   *meaningful* (NHIG-13) is checked as structure — reviewer identified,
   authority confirmed, review before effect — which is necessary but not

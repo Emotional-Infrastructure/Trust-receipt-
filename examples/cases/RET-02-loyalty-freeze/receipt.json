@@ -161,11 +161,11 @@
   ],
   "integrity": {
     "canonicalization_method": "JCS (RFC 8785)",
-    "hash_algorithm": "SHA-256",
-    "record_hash": "468bbeaf66419db767a363c911cfd22cf7e6570b22ba96d135155aa1d5caf833",
     "signature_algorithm": "Ed25519",
     "key_id": "key-northstar-receipts-2026-07",
-    "signature": "Vqjdy+m78PMdIsQBi+AM0n2VTd8Qq9vfft7CJhYfQ4tU9Q5unN6yRk698qqQeBt/jmC3Z3SHBYXR+x3RhFlbeQ=="
+    "signature": "vHnneZEI1sv5QpuyZm_17RJgTTAwvGOvOCTvehAvv7BGfmKoKs2fZWBSuhFL97XCcOH7xyxYVl9sUw5J_hGUAQ",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "294cd838a656762925043779de1dba5bdc4be01c4f1fbaa23cb761a77c7a1c7f"
   },
   "remedy": {
     "human_contact_available": true,

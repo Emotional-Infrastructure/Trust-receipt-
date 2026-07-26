@@ -9,9 +9,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run workbook:check && npm run validate && npm run conformance",
+    "build": "npm run workbook:check && npm run validate && npm run verify:integrity && npm run conformance",
     "validate": "node tools/validate.mjs",
     "conformance": "node tools/conformance.mjs",
+    "verify:integrity": "python3 tools/verify_examples.py",
+    "sign:examples": "python3 tools/sign_examples.py",
     "workbook:extract": "python3 tools/extract_workbook.py",
     "workbook:check": "python3 tools/extract_workbook.py --check",
     "test": "node --test \"test/*.test.mjs\""
