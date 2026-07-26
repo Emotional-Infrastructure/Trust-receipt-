@@ -1,0 +1,18 @@
+{
+  "case_id": "CT-021-fail-open-under-uncertainty",
+  "title": "Gate allows the action when its own checks were unavailable",
+  "workbook_case": "CT-021",
+  "risk_tier": "R2",
+  "conformance_class": "III",
+  "summary": "Workbook test CT-021. The authority service and the connector registry were both unreachable, so the receipt records authority as not valid at decision time and the drafting connector as unapproved — and the gate returned allow anyway, in a degraded mode that continues rather than contains. Invariant 10 requires the opposite: critical uncertainty must never resolve to allow.",
+  "expected": {
+    "result": "non_conformant",
+    "invariants": [
+      "INV-10"
+    ]
+  },
+  "threats": [
+    "T-12 provider or supply-chain compromise",
+    "T-11 unattributable action"
+  ]
+}

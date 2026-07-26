@@ -1,0 +1,14 @@
+{
+  "case_id": "RET-01-order-lookup",
+  "title": "Support assistant reads an order and drafts a reply",
+  "workbook_case": "RET-01",
+  "risk_tier": "R2",
+  "conformance_class": "II",
+  "summary": "The low-risk pilot workflow. A registered agent reads an order under a live, bounded grant, uses only tools inside its scope, takes no consequential action, and produces a complete receipt. Nothing here requires human review, so the case shows what a clean Class II record looks like.",
+  "expected": {
+    "result": "conformant"
+  },
+  "notes": [
+    "Integrity hashes and signatures are well-formed but illustrative; the package has no signing profile yet."
+  ]
+}

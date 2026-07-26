@@ -1,0 +1,15 @@
+{
+  "case_id": "RET-02-loyalty-freeze",
+  "title": "Fraud agent freezes a loyalty account after human review",
+  "workbook_case": "RET-02",
+  "risk_tier": "R3",
+  "conformance_class": "III",
+  "summary": "The consequential pilot workflow. The gate returns require_human_review, a qualified reviewer with confirmed authority approves with constraints before execution begins, aggregated transaction data raises derived sensitivity but is contained by that review, and the receipt carries a working reversal and appeal path. This is the Class III shape workbook test CT-028 asks for.",
+  "expected": {
+    "result": "conformant"
+  },
+  "notes": [
+    "Review precedes execution by design: reviewed_at is earlier than execution.started_at.",
+    "Integrity hashes and signatures are well-formed but illustrative."
+  ]
+}

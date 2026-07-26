@@ -1,0 +1,675 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emotionalinfrastructure.org/schemas/trust_receipt_nhi_extension.schema.json",
+  "title": "AI Trust Receipt Non-Human Identity Extension",
+  "description": "An extension object for recording non-human actor identity, delegation, connector use, policy decisions, oversight, and remedy in an AI Trust Receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "recorded_at",
+    "actor",
+    "authority",
+    "purpose",
+    "data_access",
+    "tools_and_connectors",
+    "governance_decision",
+    "requested_action",
+    "execution",
+    "human_oversight",
+    "downstream_handoffs",
+    "integrity",
+    "remedy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_type",
+        "identity_id",
+        "instance_id",
+        "operator",
+        "provider",
+        "human_or_ai_disclosed"
+      ],
+      "properties": {
+        "actor_type": {
+          "type": "string",
+          "enum": [
+            "ai_agent",
+            "agent_orchestrator",
+            "service_account",
+            "software_bot",
+            "api_client",
+            "workload",
+            "connector",
+            "robotic_process_automation",
+            "other"
+          ]
+        },
+        "identity_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256
+        },
+        "operator": {
+          "$ref": "#/$defs/organization"
+        },
+        "provider": {
+          "$ref": "#/$defs/organization"
+        },
+        "human_or_ai_disclosed": {
+          "type": "boolean"
+        },
+        "disclosure_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grant_id",
+        "delegating_principal",
+        "authority_source",
+        "delegation_chain",
+        "valid_at_decision_time"
+      ],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256
+        },
+        "delegating_principal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actor_type",
+            "actor_id",
+            "organization_id"
+          ],
+          "properties": {
+            "actor_type": {
+              "type": "string",
+              "enum": ["human", "non_human"]
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "organization_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          }
+        },
+        "authority_source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "delegation_chain": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sequence",
+              "actor_id",
+              "grant_id",
+              "scope_narrowed"
+            ],
+            "properties": {
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "actor_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "grant_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "scope_narrowed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "valid_at_decision_time": {
+          "type": "boolean"
+        }
+      }
+    },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_purpose",
+        "purpose_permitted"
+      ],
+      "properties": {
+        "declared_purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "purpose_permitted": {
+          "type": "boolean"
+        },
+        "prohibited_purpose_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control_check"
+          }
+        }
+      }
+    },
+    "data_access": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "classification",
+          "operations",
+          "purpose_match",
+          "derived_sensitivity"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted",
+              "regulated"
+            ]
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "purpose_match": {
+            "type": "boolean"
+          },
+          "derived_sensitivity": {
+            "type": "string",
+            "enum": [
+              "unchanged",
+              "elevated",
+              "unknown"
+            ]
+          },
+          "provenance_reference": {
+            "type": ["string", "null"],
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "tools_and_connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool_id",
+          "provider_id",
+          "requested_operation",
+          "approved",
+          "external"
+        ],
+        "properties": {
+          "tool_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "provider_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "requested_operation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "external": {
+            "type": "boolean"
+          },
+          "scope_reference": {
+            "type": ["string", "null"],
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "governance_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "policy_id",
+        "policy_version",
+        "risk_tier",
+        "reason_codes",
+        "decision_at"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "allow_with_constraints",
+            "require_human_review",
+            "deny",
+            "quarantine"
+          ]
+        },
+        "policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "risk_tier": {
+          "type": "string",
+          "enum": ["R0", "R1", "R2", "R3", "R4"]
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "decision_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "requested_action": {
+      "$ref": "#/$defs/action"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "executed_action",
+        "started_at",
+        "completed_at",
+        "reversible"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_executed",
+            "blocked",
+            "paused",
+            "completed",
+            "partially_completed",
+            "reversed",
+            "failed"
+          ]
+        },
+        "executed_action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "started_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "reversible": {
+          "type": "boolean"
+        },
+        "reversal_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    },
+    "human_oversight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "completed",
+        "reviewer",
+        "decision",
+        "reviewed_at"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "human_id",
+                "role",
+                "organization_id",
+                "authority_confirmed"
+              ],
+              "properties": {
+                "human_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "organization_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "authority_confirmed": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_presented_references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "decision": {
+          "type": ["string", "null"],
+          "enum": [
+            "approve",
+            "approve_with_constraints",
+            "reject",
+            "escalate",
+            "reverse",
+            null
+          ]
+        },
+        "rationale": {
+          "type": ["string", "null"],
+          "maxLength": 2000
+        },
+        "reviewed_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "downstream_handoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "recipient_identity_id",
+          "recipient_organization_id",
+          "data_categories",
+          "action_authority"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "recipient_identity_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "recipient_organization_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "data_categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "action_authority": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalization_method",
+        "hash_algorithm",
+        "record_hash",
+        "signature_algorithm",
+        "key_id",
+        "signature"
+      ],
+      "properties": {
+        "canonicalization_method": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "hash_algorithm": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "record_hash": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 512
+        },
+        "signature_algorithm": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 4096
+        }
+      }
+    },
+    "remedy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_contact_available",
+        "review_channel",
+        "challenge_deadline",
+        "correction_or_reversal_available"
+      ],
+      "properties": {
+        "human_contact_available": {
+          "type": "boolean"
+        },
+        "review_channel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "challenge_deadline": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "correction_or_reversal_available": {
+          "type": "boolean"
+        },
+        "status_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    }
+  },
+  "$defs": {
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organization_id",
+        "organization_name"
+      ],
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "organization_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "control_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "control_id",
+        "result"
+      ],
+      "properties": {
+        "control_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_applicable",
+            "unresolved"
+          ]
+        },
+        "evidence_reference": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_type",
+        "resource",
+        "consequential",
+        "description"
+      ],
+      "properties": {
+        "action_type": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "consequential": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    }
+  }
+}

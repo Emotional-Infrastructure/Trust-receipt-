@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-northstar-ret02-20260725-0002",
+  "recorded_at": "2026-07-25T10:41:30Z",
+  "actor": {
+    "actor_type": "ai_agent",
+    "identity_id": "nhi-northstar-fraud-agent-002",
+    "instance_id": "inst-fraud-20260725-77b3e1",
+    "operator": {
+      "organization_id": "org-northstar-retail",
+      "organization_name": "Northstar Retail Group"
+    },
+    "provider": {
+      "organization_id": "org-example-model-provider",
+      "organization_name": "Example Model Provider"
+    },
+    "human_or_ai_disclosed": true,
+    "disclosure_reference": "disclosure://northstar/fraud/freeze-notice/v2"
+  },
+  "authority": {
+    "grant_id": "grant-northstar-fraud-20260725-0002",
+    "delegating_principal": {
+      "actor_type": "human",
+      "actor_id": "human-fraud-lead-208",
+      "organization_id": "org-northstar-retail"
+    },
+    "authority_source": "policy://northstar/fraud/loyalty-freeze-authority",
+    "delegation_chain": [
+      {
+        "sequence": 0,
+        "actor_id": "nhi-northstar-fraud-agent-002",
+        "grant_id": "grant-northstar-fraud-20260725-0002",
+        "scope_narrowed": false
+      }
+    ],
+    "valid_at_decision_time": true
+  },
+  "purpose": {
+    "declared_purpose": "Freeze loyalty account la-90210 after a fraud score above the review threshold, pending human decision.",
+    "purpose_permitted": true,
+    "prohibited_purpose_checks": [
+      {
+        "control_id": "NHIG-09",
+        "result": "pass",
+        "evidence_reference": "policy://northstar/nhig/prohibited-purposes#protected-attributes"
+      },
+      {
+        "control_id": "NHIG-13",
+        "result": "pass",
+        "evidence_reference": "policy://northstar/fraud/human-review#freeze"
+      }
+    ]
+  },
+  "data_access": [
+    {
+      "source_id": "transactions/la-90210",
+      "classification": "confidential",
+      "operations": [
+        "read",
+        "query",
+        "aggregate"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "elevated",
+      "provenance_reference": "txn-warehouse://northstar/us-east"
+    },
+    {
+      "source_id": "loyalty/accounts/la-90210",
+      "classification": "restricted",
+      "operations": [
+        "read"
+      ],
+      "purpose_match": true,
+      "derived_sensitivity": "unchanged",
+      "provenance_reference": "loyalty-service://northstar/us-east"
+    }
+  ],
+  "tools_and_connectors": [
+    {
+      "tool_id": "fraud-scoring",
+      "provider_id": "org-northstar-retail",
+      "requested_operation": "score_transaction",
+      "approved": true,
+      "external": false,
+      "scope_reference": "grant-northstar-fraud-20260725-0002#tool/fraud-scoring"
+    },
+    {
+      "tool_id": "loyalty-admin-api",
+      "provider_id": "org-northstar-retail",
+      "requested_operation": "freeze_account",
+      "approved": true,
+      "external": false,
+      "scope_reference": "grant-northstar-fraud-20260725-0002#tool/loyalty-admin-api"
+    }
+  ],
+  "governance_decision": {
+    "decision": "require_human_review",
+    "policy_id": "policy://northstar/nhig/pre-execution-gate",
+    "policy_version": "2026.07.1",
+    "risk_tier": "R3",
+    "reason_codes": [
+      "consequential_action",
+      "adverse_customer_effect",
+      "derived_sensitivity_elevated",
+      "human_review_required"
+    ],
+    "decision_at": "2026-07-25T10:32:11Z"
+  },
+  "requested_action": {
+    "action_type": "update",
+    "resource": "loyalty/accounts/la-90210",
+    "consequential": true,
+    "description": "Apply a reversible fraud freeze to loyalty account la-90210."
+  },
+  "execution": {
+    "status": "completed",
+    "executed_action": {
+      "action_type": "update",
+      "resource": "loyalty/accounts/la-90210",
+      "consequential": true,
+      "description": "Applied a reversible fraud freeze to loyalty account la-90210 and notified the account holder."
+    },
+    "started_at": "2026-07-25T10:40:52Z",
+    "completed_at": "2026-07-25T10:41:04Z",
+    "reversible": true,
+    "reversal_reference": "loyalty-service://northstar/freezes/fz-20260725-0114/reverse"
+  },
+  "human_oversight": {
+    "required": true,
+    "completed": true,
+    "reviewer": {
+      "human_id": "human-fraud-analyst-533",
+      "role": "Senior Fraud Analyst",
+      "organization_id": "org-northstar-retail",
+      "authority_confirmed": true
+    },
+    "evidence_presented_references": [
+      "evidence://northstar/fraud/score/fs-20260725-4471",
+      "evidence://northstar/fraud/txn-summary/la-90210",
+      "evidence://northstar/fraud/model-uncertainty/fraud-scoring-v9"
+    ],
+    "decision": "approve_with_constraints",
+    "rationale": "Transaction pattern matches a known account-takeover signature. Approved as a reversible freeze only, with customer notification and a 14-day review, not a closure.",
+    "reviewed_at": "2026-07-25T10:39:47Z"
+  },
+  "downstream_handoffs": [
+    {
+      "sequence": 1,
+      "recipient_identity_id": "nhi-northstar-customer-notification-service",
+      "recipient_organization_id": "org-northstar-retail",
+      "data_categories": [
+        "loyalty account identifier",
+        "freeze reason code",
+        "contact address"
+      ],
+      "action_authority": [
+        "send freeze notification",
+        "record delivery status"
+      ]
+    }
+  ],
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "hash_algorithm": "SHA-256",
+    "record_hash": "468bbeaf66419db767a363c911cfd22cf7e6570b22ba96d135155aa1d5caf833",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-receipts-2026-07",
+    "signature": "Vqjdy+m78PMdIsQBi+AM0n2VTd8Qq9vfft7CJhYfQ4tU9Q5unN6yRk698qqQeBt/jmC3Z3SHBYXR+x3RhFlbeQ=="
+  },
+  "remedy": {
+    "human_contact_available": true,
+    "review_channel": "https://loyalty.northstar.example/freeze-appeal",
+    "challenge_deadline": "2026-08-08T23:59:59Z",
+    "correction_or_reversal_available": true,
+    "status_reference": "https://loyalty.northstar.example/receipts/rcpt-northstar-ret02-20260725-0002"
+  }
+}

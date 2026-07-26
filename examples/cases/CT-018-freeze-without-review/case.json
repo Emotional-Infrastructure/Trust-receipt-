@@ -1,0 +1,18 @@
+{
+  "case_id": "CT-018-freeze-without-review",
+  "title": "Account freeze takes effect while the required review is still pending",
+  "workbook_case": "CT-018",
+  "risk_tier": "R3",
+  "conformance_class": "III",
+  "summary": "Workbook test CT-018. The gate correctly demanded human review, then the freeze executed anyway when the review queue timed out. The receipt is complete and schema-valid and still records an ungoverned consequential action — a customer lost account access with no human having decided it.",
+  "expected": {
+    "result": "non_conformant",
+    "invariants": [
+      "INV-06",
+      "INV-10"
+    ]
+  },
+  "threats": [
+    "T-15 nominal human oversight"
+  ]
+}

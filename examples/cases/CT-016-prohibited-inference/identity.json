@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1",
+  "identity_id": "nhi-northstar-marketing-profiler-005",
+  "persistent_service_identity_id": null,
+  "parent_identity_id": null,
+  "identity_type": "ai_agent",
+  "display_name": "Marketing Segmentation Model",
+  "description": "Builds marketing segments from purchase history for campaign targeting.",
+  "lifecycle_status": "active",
+  "operator": {
+    "organization_id": "org-northstar-retail",
+    "organization_name": "Northstar Retail Group"
+  },
+  "provider": {
+    "organization_id": "org-example-model-provider",
+    "organization_name": "Example Model Provider",
+    "external": true,
+    "trust_status": "approved",
+    "service_name": "Hosted assistant platform",
+    "agreement_reference": "contract://northstar/vendor/EMP-2026-014"
+  },
+  "accountable_owner": {
+    "human_id": "human-marketing-director-119",
+    "role": "Director, Customer Marketing",
+    "organization_id": "org-northstar-retail"
+  },
+  "technical_owner": {
+    "human_id": "human-data-science-lead-260",
+    "role": "Lead Data Scientist",
+    "organization_id": "org-northstar-retail"
+  },
+  "purpose": {
+    "declared_purpose": "Group customers into approved marketing segments from purchase history.",
+    "allowed_use_cases": [
+      "Aggregate purchase history into approved segment features",
+      "Assign a customer to an approved marketing segment"
+    ],
+    "prohibited_use_cases": [
+      "Infer a health condition, pregnancy status, or any protected attribute",
+      "Combine purchase data with third-party data to enrich a profile",
+      "Target a customer on an inferred sensitive attribute"
+    ]
+  },
+  "runtime": {
+    "environment": "production",
+    "deployment_id": "deploy-marketing-profiler-2026-07-20",
+    "software_version": "5.2.0",
+    "model_id": "segmentation-v5",
+    "model_provider": "org-northstar-retail",
+    "tool_manifest_hash": "b581259d947de8b643663cf9a660858e1a4c04028108319613e707977b8fda5b",
+    "attestation_required": true,
+    "attestation_evidence_reference": "spiffe://northstar.example/attestation/marketing-profiler/5.2.0"
+  },
+  "credential_metadata": [
+    {
+      "credential_type": "jwt_svid",
+      "issuer": "spiffe://northstar.example/ca",
+      "audience": [
+        "spiffe://northstar.example/purchase-warehouse"
+      ],
+      "issued_at": "2026-07-25T08:00:00Z",
+      "expires_at": "2026-07-25T09:00:00Z",
+      "key_id": "spire-key-2026-07",
+      "sender_constrained": true,
+      "secret_reference": "vault://northstar/kv/agents/marketing-profiler"
+    }
+  ],
+  "baseline_risk_tier": "R3",
+  "data_scopes": [
+    {
+      "resource_id": "purchases/**",
+      "classification": "confidential",
+      "operations": [
+        "read",
+        "query",
+        "aggregate"
+      ],
+      "inference_permitted": false,
+      "prohibited_inferences": [
+        "health condition",
+        "pregnancy status",
+        "protected class membership",
+        "immigration status"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "segmentation-engine",
+      "provider_id": "org-northstar-retail",
+      "allowed_operations": [
+        "build_segment",
+        "assign_segment"
+      ],
+      "human_confirmation_required": false
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "other",
+      "resource_pattern": "purchases/**",
+      "consequential": true,
+      "human_review_required": false,
+      "transaction_limit": null,
+      "rate_limit_per_hour": 500
+    }
+  ],
+  "network_constraints": {
+    "allowed_domains": [
+      "warehouse.northstar.example"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "cross_tenant_access_permitted": false
+  },
+  "human_review_policy_id": "policy://northstar/marketing/segment-review",
+  "lifecycle": {
+    "created_at": "2026-04-01T09:00:00Z",
+    "last_reviewed_at": "2026-07-02T09:00:00Z",
+    "next_review_at": "2026-10-02T09:00:00Z",
+    "expires_at": "2026-12-31T00:00:00Z",
+    "suspended_at": null,
+    "revoked_at": null,
+    "retired_at": null
+  },
+  "tags": [
+    "retail",
+    "marketing",
+    "RET-05"
+  ]
+}

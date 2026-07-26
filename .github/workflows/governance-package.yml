@@ -1,0 +1,61 @@
+# The NHIG governance package (schemas, example cases, conformance harness).
+#
+# Separate from ci.yml, which covers the Python issuer-authentication
+# reference implementation. The two halves share a repository and, through
+# example signing, one canonicalization implementation — but they have
+# different toolchains and should fail independently.
+
+name: governance-package
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Example signing and verification reuse the reference implementation's
+      # RFC 8785 canonicalizer rather than reimplementing it.
+      - name: Install reference implementation
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - run: npm ci
+
+      # Fails if workbook/data/ no longer matches the .xlsx it was extracted
+      # from, so the binary workbook and its reviewable form cannot drift.
+      - name: Check workbook extraction
+        run: npm run workbook:check
+
+      - name: Validate schemas and example records
+        run: npm run validate
+
+      - name: Verify example integrity blocks
+        run: npm run verify:integrity
+
+      - name: Run governance conformance
+        run: npm run conformance
+
+      - name: Test
+        run: npm test
+
+      - name: Example signatures are reproducible
+        run: |
+          python tools/sign_examples.py
+          git diff --exit-code -- examples/ \
+            || { echo "::error::examples/ changed after re-signing; commit the result"; exit 1; }

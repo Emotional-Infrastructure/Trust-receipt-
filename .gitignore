@@ -10,8 +10,18 @@ venv/
 .coverage
 htmlcov/
 
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
 # Editors / OS
 .settings/
 .idea/
 .vscode/
 .DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.local

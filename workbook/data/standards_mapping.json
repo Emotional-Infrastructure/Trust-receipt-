@@ -1,0 +1,122 @@
+[
+  {
+    "source_id": "STD-01",
+    "publication": "NIST Software and AI Agent Identity and Authorization Concept Paper",
+    "year": "2026",
+    "status": "Draft concept paper",
+    "focus": "Agent identification, authentication, authorization, delegation, auditing, data flows, and prompt injection",
+    "relevant_controls": "NHIG-02, 04, 06-10, 15, 20",
+    "source_url": "https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf",
+    "notes": "Primary emerging agent-identity problem framing; not a final standard."
+  },
+  {
+    "source_id": "STD-02",
+    "publication": "NIST AI Agent Standards Initiative",
+    "year": "2026",
+    "status": "Active initiative",
+    "focus": "Secure and interoperable human-agent and multi-agent systems",
+    "relevant_controls": "All",
+    "source_url": "https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative",
+    "notes": "Monitor for new guidelines and evaluations."
+  },
+  {
+    "source_id": "STD-03",
+    "publication": "NIST SP 800-207 Zero Trust Architecture",
+    "year": "2020",
+    "status": "Final",
+    "focus": "No implicit trust and continuous evaluation for person and non-person entities",
+    "relevant_controls": "NHIG-04, 06, 16, 17",
+    "source_url": "https://doi.org/10.6028/NIST.SP.800-207",
+    "notes": "Core zero-trust anchor."
+  },
+  {
+    "source_id": "STD-04",
+    "publication": "NIST SP 800-162 Attribute Based Access Control",
+    "year": "2014",
+    "status": "Final",
+    "focus": "Attribute-based authorization and independent credentials for non-person entities",
+    "relevant_controls": "NHIG-02, 04, 06, 07",
+    "source_url": "https://doi.org/10.6028/NIST.SP.800-162",
+    "notes": "Supports context-bound policy decisions."
+  },
+  {
+    "source_id": "STD-05",
+    "publication": "NIST SP 800-53 Rev. 5",
+    "year": "2020",
+    "status": "Final",
+    "focus": "Security and privacy controls across access, identity, audit, incident, change, and supply chain",
+    "relevant_controls": "All",
+    "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+    "notes": "Use control tailoring based on system scope and risk."
+  },
+  {
+    "source_id": "STD-06",
+    "publication": "NIST AI RMF 1.0",
+    "year": "2023",
+    "status": "Final; revision underway in 2026",
+    "focus": "Govern, Map, Measure, and Manage AI risk",
+    "relevant_controls": "NHIG-01, 03, 09, 13, 16, 19-21",
+    "source_url": "https://doi.org/10.6028/NIST.AI.100-1",
+    "notes": "Management and risk-lifecycle anchor."
+  },
+  {
+    "source_id": "STD-07",
+    "publication": "NIST Cybersecurity Framework 2.0",
+    "year": "2024",
+    "status": "Final",
+    "focus": "Govern, Identify, Protect, Detect, Respond, and Recover",
+    "relevant_controls": "NHIG-01, 03-06, 16-21",
+    "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+    "notes": "Enterprise cybersecurity operating model."
+  },
+  {
+    "source_id": "STD-08",
+    "publication": "RFC 9700 OAuth 2.0 Security Best Current Practice",
+    "year": "2025",
+    "status": "IETF Best Current Practice",
+    "focus": "OAuth threat model, client security, privilege restriction, and replay mitigation",
+    "relevant_controls": "NHIG-04-07, 10, 17",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9700",
+    "notes": "Use for connector and token security."
+  },
+  {
+    "source_id": "STD-09",
+    "publication": "RFC 8693 OAuth 2.0 Token Exchange",
+    "year": "2020",
+    "status": "IETF Proposed Standard",
+    "focus": "Delegation and impersonation token exchange",
+    "relevant_controls": "NHIG-07, 08, 15",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8693",
+    "notes": "Technical option for bounded on-behalf-of chains."
+  },
+  {
+    "source_id": "STD-10",
+    "publication": "SPIFFE/SPIRE",
+    "year": "2026",
+    "status": "Open specification and implementation",
+    "focus": "Cryptographic workload identity and attestation",
+    "relevant_controls": "NHIG-02, 04, 05, 17",
+    "source_url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
+    "notes": "Potential workload and instance identity mechanism."
+  },
+  {
+    "source_id": "STD-11",
+    "publication": "RFC 7644 SCIM 2.0 Protocol",
+    "year": "2015",
+    "status": "IETF Proposed Standard",
+    "focus": "Identity provisioning, update, and deprovisioning",
+    "relevant_controls": "NHIG-01, 03, 17, 18",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7644",
+    "notes": "Lifecycle mechanism; not authentication or authorization."
+  },
+  {
+    "source_id": "STD-12",
+    "publication": "ISO/IEC 42001:2023",
+    "year": "2023",
+    "status": "International standard",
+    "focus": "Artificial intelligence management system and continual improvement",
+    "relevant_controls": "NHIG-01, 03, 11, 19-21",
+    "source_url": "https://www.iso.org/standard/81230.html",
+    "notes": "Management-system integration; access to the full standard may require purchase."
+  }
+]

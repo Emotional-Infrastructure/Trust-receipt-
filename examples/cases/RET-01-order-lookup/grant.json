@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "grant_id": "grant-northstar-support-20260725-0001",
+  "subject_identity_id": "nhi-northstar-support-assistant-001",
+  "subject_instance_id": "inst-support-20260725-a41f9c",
+  "delegator": {
+    "actor_type": "human",
+    "actor_id": "human-cs-supervisor-114",
+    "organization_id": "org-northstar-retail",
+    "role": "Customer Service Supervisor"
+  },
+  "authority_source": {
+    "source_type": "employment_role",
+    "source_reference": "policy://northstar/cs/agent-delegation",
+    "policy_version": "2026.07"
+  },
+  "purpose": "Retrieve the order the customer asked about and draft a reply for the assigned human support agent.",
+  "resource_scopes": [
+    {
+      "resource_id": "orders/**",
+      "data_classification": "confidential",
+      "operations": [
+        "read",
+        "query"
+      ]
+    },
+    {
+      "resource_id": "crm/customers/*",
+      "data_classification": "confidential",
+      "operations": [
+        "read"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "order-lookup-api",
+      "operations": [
+        "get_order",
+        "search_orders"
+      ]
+    },
+    {
+      "tool_id": "response-drafting",
+      "operations": [
+        "draft_reply"
+      ]
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "read",
+      "resource_pattern": "orders/**",
+      "consequential": false
+    },
+    {
+      "action": "create",
+      "resource_pattern": "support/draft_replies/*",
+      "consequential": false
+    }
+  ],
+  "prohibited_actions": [
+    "update",
+    "delete",
+    "send",
+    "purchase",
+    "transfer"
+  ],
+  "constraints": {
+    "environments": [
+      "production"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "max_actions": 50,
+    "rate_limit_per_hour": 120,
+    "transaction_limit": null,
+    "cross_tenant_access_permitted": false
+  },
+  "delegation": {
+    "may_delegate": false,
+    "remaining_depth": 0,
+    "parent_grant_id": null,
+    "chain_hash": "63c769bede1b0d08cd2469c60ff134c4ed921537fcff21afb9703816e3707d27"
+  },
+  "human_review": {
+    "required": false,
+    "policy_id": "policy://northstar/cs/human-review",
+    "trigger_conditions": [
+      "Refund, credit, or price adjustment",
+      "Account, payment, or contact change",
+      "Order cancellation",
+      "Any message sent directly to a customer"
+    ]
+  },
+  "issued_at": "2026-07-25T14:00:00Z",
+  "not_before": "2026-07-25T14:00:00Z",
+  "expires_at": "2026-07-25T22:00:00Z",
+  "status": "active",
+  "revocation": {
+    "revoked_at": null,
+    "revoked_by": null,
+    "reason_code": null
+  },
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-grants-2026-07",
+    "signature": "VFQNHoAHQfVLS0mqiyL4VdTgbyJeTadmQ2IAeCpwy7dqQY+jb1Anq1DDjBoaC+P1ZtvwjqDLbOlo0/uvI1A52Q=="
+  }
+}

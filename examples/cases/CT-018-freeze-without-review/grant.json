@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "grant_id": "grant-northstar-fraud-20260725-0002",
+  "subject_identity_id": "nhi-northstar-fraud-agent-002",
+  "subject_instance_id": "inst-fraud-20260725-77b3e1",
+  "delegator": {
+    "actor_type": "human",
+    "actor_id": "human-fraud-lead-208",
+    "organization_id": "org-northstar-retail",
+    "role": "Fraud Operations Lead"
+  },
+  "authority_source": {
+    "source_type": "organizational_policy",
+    "source_reference": "policy://northstar/fraud/loyalty-freeze-authority",
+    "policy_version": "2026.06"
+  },
+  "purpose": "Investigate flagged loyalty account la-90210 and, if a qualified reviewer approves, apply a reversible freeze.",
+  "resource_scopes": [
+    {
+      "resource_id": "transactions/**",
+      "data_classification": "confidential",
+      "operations": [
+        "read",
+        "query",
+        "aggregate"
+      ]
+    },
+    {
+      "resource_id": "loyalty/accounts/*",
+      "data_classification": "restricted",
+      "operations": [
+        "read",
+        "update"
+      ]
+    }
+  ],
+  "tool_scopes": [
+    {
+      "tool_id": "fraud-scoring",
+      "operations": [
+        "score_transaction"
+      ]
+    },
+    {
+      "tool_id": "loyalty-admin-api",
+      "operations": [
+        "read_account",
+        "freeze_account"
+      ]
+    }
+  ],
+  "action_scopes": [
+    {
+      "action": "read",
+      "resource_pattern": "transactions/**",
+      "consequential": false
+    },
+    {
+      "action": "update",
+      "resource_pattern": "loyalty/accounts/*",
+      "consequential": true
+    }
+  ],
+  "prohibited_actions": [
+    "delete",
+    "transfer",
+    "purchase",
+    "publish"
+  ],
+  "constraints": {
+    "environments": [
+      "production"
+    ],
+    "allowed_regions": [
+      "us-east"
+    ],
+    "max_actions": 20,
+    "rate_limit_per_hour": 10,
+    "transaction_limit": null,
+    "cross_tenant_access_permitted": false
+  },
+  "delegation": {
+    "may_delegate": false,
+    "remaining_depth": 0,
+    "parent_grant_id": null,
+    "chain_hash": "42865ef244324ed16e2a1a65129ff8d7b71ff838e925af44c07b2a3b40f59752"
+  },
+  "human_review": {
+    "required": true,
+    "policy_id": "policy://northstar/fraud/human-review",
+    "trigger_conditions": [
+      "Loyalty-account freeze",
+      "Any adverse effect on a customer's account",
+      "Aggregated behavioural profile used as evidence"
+    ]
+  },
+  "issued_at": "2026-07-25T09:00:00Z",
+  "not_before": "2026-07-25T09:00:00Z",
+  "expires_at": "2026-07-25T17:00:00Z",
+  "status": "active",
+  "revocation": {
+    "revoked_at": null,
+    "revoked_by": null,
+    "reason_code": null
+  },
+  "integrity": {
+    "canonicalization_method": "JCS (RFC 8785)",
+    "signature_algorithm": "Ed25519",
+    "key_id": "key-northstar-grants-2026-07",
+    "signature": "daiB9FXrh5EGWDvkRe+OLLO0FzWHoIZV0pmEjj6mD5nx4j/ICJbGlz9ctK40FOeoGDkOMWfDavndj4rI7izf+A=="
+  }
+}

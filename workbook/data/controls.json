@@ -1,0 +1,233 @@
+[
+  {
+    "control_id": "NHIG-01",
+    "title": "Inventory and classification",
+    "family": "Governance",
+    "normative_requirement": "Register every production non-human identity with owner, purpose, provider, environment, risk tier, data, tool, action, review, and expiration metadata.",
+    "required_evidence": "Current registry entry; ownership attestation; scope record.",
+    "failure_response": "Deny production access or quarantine.",
+    "minimum_class": "I",
+    "default_risk_tier": "R1",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-02",
+    "title": "Distinct service and instance identity",
+    "family": "Identity",
+    "normative_requirement": "Distinguish persistent service identity from each deployment, session, run, or task instance. Prohibit shared identifiers for consequential actions.",
+    "required_evidence": "Service, instance, deployment, and session identifiers.",
+    "failure_response": "Reject actions that cannot be attributed.",
+    "minimum_class": "I",
+    "default_risk_tier": "R1",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-03",
+    "title": "Accountable ownership and separation of duties",
+    "family": "Governance",
+    "normative_requirement": "Assign a named human owner and separate business ownership, administration, approval, and audit for higher-risk identities.",
+    "required_evidence": "Owner record; responsibility matrix; approval history.",
+    "failure_response": "Suspend identities with lapsed ownership or unmanaged conflicts.",
+    "minimum_class": "I",
+    "default_risk_tier": "R1",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-04",
+    "title": "Authentication and runtime attestation",
+    "family": "Authentication",
+    "normative_requirement": "Authenticate the identity and attest the approved runtime, environment, version, deployment, and tool manifest proportionate to risk.",
+    "required_evidence": "Authentication event; issuer; audience; attestation and runtime references.",
+    "failure_response": "Deny or quarantine on failure or mismatch.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-05",
+    "title": "Credential isolation and lifecycle",
+    "family": "Credentials",
+    "normative_requirement": "Use unique, protected, rotated, revocable credentials. Keep secret material out of prompts, context, ordinary logs, and outputs. Never assign unrestricted human credentials.",
+    "required_evidence": "Credential metadata; secret-store reference; rotation and revocation evidence.",
+    "failure_response": "Revoke credentials, terminate sessions, and investigate.",
+    "minimum_class": "I",
+    "default_risk_tier": "R1",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-06",
+    "title": "Context-bound least privilege",
+    "family": "Authorization",
+    "normative_requirement": "Evaluate actor, delegator, resource, classification, action, purpose, environment, time, risk, and workload state. Default deny and reevaluate after material context change.",
+    "required_evidence": "Policy decision and evaluated attributes.",
+    "failure_response": "Deny or issue a narrower grant.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-07",
+    "title": "Explicit delegation and non-amplification",
+    "family": "Delegation",
+    "normative_requirement": "Use a bounded authority grant for on-behalf-of execution. Delegated authority must not exceed the delegator or parent grant.",
+    "required_evidence": "Authority grant; delegator identity; scope comparison; chain reference.",
+    "failure_response": "Reject forged, expired, ambiguous, or amplified grants.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-08",
+    "title": "Agent-to-agent delegation control",
+    "family": "Delegation",
+    "normative_requirement": "Authorize and attribute every downstream hop, preserve the full chain, enforce maximum depth, and prohibit unknown or cyclic delegation.",
+    "required_evidence": "Ordered delegation chain; depth and scope-difference results.",
+    "failure_response": "Stop at the first unauthorized or unverifiable hop.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-09",
+    "title": "Data scope, provenance, and inference boundaries",
+    "family": "Data",
+    "normative_requirement": "Classify and minimize data, track material sources, reassess aggregated sensitivity, and prohibit unauthorized inference and secondary use.",
+    "required_evidence": "Data-flow record; provenance; classifications; purpose and inference decisions.",
+    "failure_response": "Redact, minimize, deny, or escalate.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-10",
+    "title": "Connector and third-party boundary control",
+    "family": "Third Party",
+    "normative_requirement": "Inventory and approve connectors; separate read, write, delete, send, and administrative scopes; assess provider and data-handling conditions.",
+    "required_evidence": "Connector registry; approved scopes; agreements; access logs.",
+    "failure_response": "Block unapproved connectors and contain unauthorized movement.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-11",
+    "title": "Dynamic tool and configuration change control",
+    "family": "Change",
+    "normative_requirement": "Reevaluate policy after material model, prompt, provider, tool, permission, scope, or runtime changes.",
+    "required_evidence": "Versioned manifest; change record; impact assessment; test and approval.",
+    "failure_response": "Revert, quarantine, or restrict changed systems.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-12",
+    "title": "Pre-execution governance gate",
+    "family": "Execution",
+    "normative_requirement": "Before consequential action, validate identity, authority, purpose, scope, evidence, review requirements, risk threshold, and receipt availability.",
+    "required_evidence": "Gate decision; policy version; conditions; reason codes; timestamp.",
+    "failure_response": "Pause, deny, or escalate before effect.",
+    "minimum_class": "III",
+    "default_risk_tier": "R3",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-13",
+    "title": "Meaningful human oversight",
+    "family": "Oversight",
+    "normative_requirement": "Provide a qualified reviewer with evidence, context, uncertainty, time, independence, and authority to stop, modify, escalate, or reverse before effect.",
+    "required_evidence": "Reviewer, materials, timing, authority, decision, rationale, and escalation.",
+    "failure_response": "Treat unavailable, conflicted, overloaded, or powerless review as failed.",
+    "minimum_class": "III",
+    "default_risk_tier": "R3",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-14",
+    "title": "Human and AI identity disclosure",
+    "family": "Transparency",
+    "normative_requirement": "Disclose whether the actor is human or automated, the operator and provider, purpose, data categories, action authority, and human remedy. Renew disclosure at material handoffs.",
+    "required_evidence": "Disclosure event; interface version; handoff notice; human contact path.",
+    "failure_response": "Pause or limit action until required disclosure exists.",
+    "minimum_class": "I",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-15",
+    "title": "Tamper-evident logging and Trust Receipt",
+    "family": "Evidence",
+    "normative_requirement": "Bind actor, instance, delegation, authority, policy, evidence, data, tools, review, action, outcome, handoffs, timestamps, and remedy in a durable record.",
+    "required_evidence": "Audit record; receipt identifier; integrity reference; retention class.",
+    "failure_response": "Fail closed when required logging is unavailable.",
+    "minimum_class": "I",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-16",
+    "title": "Continuous monitoring and drift detection",
+    "family": "Monitoring",
+    "normative_requirement": "Monitor authentication, access, permissions, tools, data volumes, tenants, delegation, injection indicators, overrides, and deviations from approved behavior.",
+    "required_evidence": "Rules; alerts; investigations; baseline version; response metrics.",
+    "failure_response": "Reduce privilege, suspend, require review, or isolate.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-17",
+    "title": "Expiration, revocation, and kill capability",
+    "family": "Lifecycle",
+    "normative_requirement": "Expire and review identities, sessions, credentials, and grants; propagate root revocation through active sessions and downstream grants within a defined objective.",
+    "required_evidence": "Expiration settings; revocation procedure; propagation test.",
+    "failure_response": "Contain connected systems and treat failed revocation as an incident.",
+    "minimum_class": "I",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-18",
+    "title": "Retention, deletion, and offboarding",
+    "family": "Lifecycle",
+    "normative_requirement": "Apply retention and deletion rules to identity records, prompts, retrieved data, caches, outputs, receipts, and logs; fully offboard identities and connectors.",
+    "required_evidence": "Retention schedule; deletion event; offboarding and residual-data record.",
+    "failure_response": "Escalate unverified deletion or downstream copies.",
+    "minimum_class": "I",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-19",
+    "title": "Incident response and affected-party remedy",
+    "family": "Response",
+    "normative_requirement": "Support rapid suspension, revocation, chain tracing, data-flow reconstruction, action reversal, notification decisions, correction, appeal, and residual-risk recording.",
+    "required_evidence": "Incident record; containment timeline; trace; notification and remedy result.",
+    "failure_response": "Escalate unresolved exposure, authority, or customer impact.",
+    "minimum_class": "III",
+    "default_risk_tier": "R3",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-20",
+    "title": "Testing and conformance",
+    "family": "Assurance",
+    "normative_requirement": "Test successful and denied paths including forged identity, expired credentials, excessive scope, delegation amplification, injection, connector misuse, failed review, logging, revocation, and receipt completeness.",
+    "required_evidence": "Versioned suite; results; exceptions; corrective action; retest.",
+    "failure_response": "Block production promotion for critical failures.",
+    "minimum_class": "III",
+    "default_risk_tier": "R3",
+    "status": "Draft"
+  },
+  {
+    "control_id": "NHIG-21",
+    "title": "Provider and supply-chain governance",
+    "family": "Supply Chain",
+    "normative_requirement": "Identify and assess models, tools, libraries, connectors, identity providers, and infrastructure components across the action path and after material change.",
+    "required_evidence": "Inventory; versions; assurance evidence; contracts; change assessment.",
+    "failure_response": "Restrict, replace, or isolate components that cannot meet controls.",
+    "minimum_class": "II",
+    "default_risk_tier": "R2",
+    "status": "Draft"
+  }
+]

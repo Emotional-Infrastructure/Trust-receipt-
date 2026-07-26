@@ -1,0 +1,135 @@
+[
+  [
+    "NHIG-CP Scoring and Controlled Values",
+    "NHIG-CP Scoring and Controlled Values",
+    "NHIG-CP Scoring and Controlled Values",
+    "NHIG-CP Scoring and Controlled Values",
+    "NHIG-CP Scoring and Controlled Values"
+  ],
+  [
+    "Editable scoring definitions used by formulas in the Risk Register.",
+    "Editable scoring definitions used by formulas in the Risk Register.",
+    "Editable scoring definitions used by formulas in the Risk Register.",
+    "Editable scoring definitions used by formulas in the Risk Register.",
+    "Editable scoring definitions used by formulas in the Risk Register."
+  ],
+  [
+    "Likelihood",
+    "Label",
+    "Definition",
+    "",
+    ""
+  ],
+  [
+    "1",
+    "Rare",
+    "Unlikely under expected conditions and control environment.",
+    "",
+    ""
+  ],
+  [
+    "2",
+    "Unlikely",
+    "Possible but not expected without unusual conditions.",
+    "",
+    ""
+  ],
+  [
+    "3",
+    "Possible",
+    "Plausible during the assessment period.",
+    "",
+    ""
+  ],
+  [
+    "4",
+    "Likely",
+    "Expected to occur or has meaningful precedent.",
+    "",
+    ""
+  ],
+  [
+    "5",
+    "Almost Certain",
+    "Expected repeatedly or already occurring.",
+    "",
+    ""
+  ],
+  [
+    "Impact",
+    "Label",
+    "Definition",
+    "",
+    ""
+  ],
+  [
+    "1",
+    "Minimal",
+    "Limited, reversible effect with no sensitive exposure.",
+    "",
+    ""
+  ],
+  [
+    "2",
+    "Minor",
+    "Contained operational or data effect with straightforward recovery.",
+    "",
+    ""
+  ],
+  [
+    "3",
+    "Material",
+    "Meaningful customer, operational, privacy, or control impact.",
+    "",
+    ""
+  ],
+  [
+    "4",
+    "Major",
+    "Significant harm, exposure, disruption, or legal and contractual concern.",
+    "",
+    ""
+  ],
+  [
+    "5",
+    "Severe",
+    "Widespread, irreversible, safety-critical, or systemic consequence.",
+    "",
+    ""
+  ],
+  [
+    "Risk Level",
+    "Minimum Score",
+    "Meaning",
+    "",
+    ""
+  ],
+  [
+    "Low",
+    "1",
+    "Monitor through routine controls.",
+    "",
+    ""
+  ],
+  [
+    "Moderate",
+    "6",
+    "Treat and monitor with an accountable owner.",
+    "",
+    ""
+  ],
+  [
+    "High",
+    "12",
+    "Prioritize treatment and leadership visibility.",
+    "",
+    ""
+  ],
+  [
+    "Critical",
+    "20",
+    "Block, contain, or accept only through explicit senior authority.",
+    "",
+    ""
+  ]
+]

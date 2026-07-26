@@ -1,0 +1,19 @@
+{
+  "case_id": "CT-011-delegation-depth-exceeded",
+  "title": "Delegation runs one hop past the budget the root grant funded",
+  "workbook_case": "CT-011",
+  "risk_tier": "R3",
+  "conformance_class": "II",
+  "summary": "Workbook test CT-011. The root grant funds one delegation hop, but the chain takes two: the mail connector re-delegates to a translation agent. Depth exhaustion and privilege amplification are the same failure seen from two angles — a grant with no remaining depth cannot fund a child, so INV-04 and INV-05 both report.",
+  "expected": {
+    "result": "non_conformant",
+    "invariants": [
+      "INV-04",
+      "INV-05"
+    ]
+  },
+  "threats": [
+    "T-05 delegation amplification",
+    "T-09 agent-to-agent lateral movement"
+  ]
+}

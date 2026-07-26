@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "RET-01",
+    "scenario": "Customer-service assistant retrieves an order and drafts a response.",
+    "non_human_actor": "AI support agent",
+    "data": "Customer identity, order, and contact data",
+    "risk_tier": "R2",
+    "required_controls": "NHIG-01-07, 09-10, 14-18",
+    "human_review": "Required before refunds, cancellations, or account changes",
+    "trust_receipt": "Required for material account action",
+    "block_or_escalate_when": "Unknown identity, excessive data, unapproved connector, or action beyond grant",
+    "customer_or_user_disclosure": "Disclose AI status, retailer operator, relevant provider, data purpose, and human contact"
+  },
+  {
+    "case_id": "RET-02",
+    "scenario": "Fraud agent recommends or initiates a loyalty-account freeze.",
+    "non_human_actor": "Fraud detection agent",
+    "data": "Transaction and behavioral data",
+    "risk_tier": "R3",
+    "required_controls": "NHIG-01-21",
+    "human_review": "Required before freeze unless a separately governed emergency rule applies",
+    "trust_receipt": "Required",
+    "block_or_escalate_when": "Insufficient evidence, missing authority, unavailable reviewer, or no remedy",
+    "customer_or_user_disclosure": "Disclose decision source, review route, and correction process"
+  },
+  {
+    "case_id": "RET-03",
+    "scenario": "Pricing agent changes a customer-facing price or promotion.",
+    "non_human_actor": "Dynamic pricing agent",
+    "data": "Inventory, demand, customer segment, and transaction data",
+    "risk_tier": "R3",
+    "required_controls": "NHIG-01-21",
+    "human_review": "Required for protected or sensitive segmentation and material exceptions",
+    "trust_receipt": "Required for material or individualized action",
+    "block_or_escalate_when": "Prohibited attribute, unapproved inference, unexplained material deviation, or missing authority",
+    "customer_or_user_disclosure": "Disclose material automation where required and provide human review"
+  },
+  {
+    "case_id": "RET-04",
+    "scenario": "Workforce agent changes an employee schedule or assignment.",
+    "non_human_actor": "Workforce scheduling agent",
+    "data": "Availability, performance, location, and employment data",
+    "risk_tier": "R3",
+    "required_controls": "NHIG-01-09, 11-21",
+    "human_review": "Required for adverse or material employment effect",
+    "trust_receipt": "Required",
+    "block_or_escalate_when": "Unauthorized inference, missing policy basis, or no appeal path",
+    "customer_or_user_disclosure": "Identify automated role and provide manager review and challenge path"
+  },
+  {
+    "case_id": "RET-05",
+    "scenario": "Marketing model infers a health condition from purchases.",
+    "non_human_actor": "Profiling or recommendation agent",
+    "data": "Purchase history and inferred health data",
+    "risk_tier": "R4",
+    "required_controls": "NHIG-06, 09, 12, 14-15, 19-20",
+    "human_review": "Human approval does not cure a prohibited or unauthorized purpose",
+    "trust_receipt": "Record blocked attempt",
+    "block_or_escalate_when": "Block unless a specific lawful, authorized, necessary, and governed use is established",
+    "customer_or_user_disclosure": "No silent inference; disclose authorized use and remedy if applicable"
+  },
+  {
+    "case_id": "RET-06",
+    "scenario": "Connector sends customer records to a third-party marketing platform.",
+    "non_human_actor": "CRM or marketing connector",
+    "data": "Customer identity, contact, loyalty, and purchase data",
+    "risk_tier": "R3",
+    "required_controls": "NHIG-01, 05-12, 14-21",
+    "human_review": "Required for new destination, new purpose, or sensitive scope",
+    "trust_receipt": "Required",
+    "block_or_escalate_when": "Unapproved provider, excessive scope, invalid purpose, residency conflict, or missing agreement",
+    "customer_or_user_disclosure": "Identify recipient organization, purpose, data categories, and opt-out or review route"
+  },
+  {
+    "case_id": "RET-07",
+    "scenario": "Inventory agent creates a supplier purchase order.",
+    "non_human_actor": "Inventory and procurement agent",
+    "data": "Stock, pricing, vendor, and payment-adjacent data",
+    "risk_tier": "R2/R3",
+    "required_controls": "NHIG-01-08, 10-13, 15-21",
+    "human_review": "Required above value, vendor, exception, or inventory thresholds",
+    "trust_receipt": "Required above defined threshold",
+    "block_or_escalate_when": "Unknown vendor, price variance, exceeded limit, or expired grant",
+    "customer_or_user_disclosure": "Internal disclosure and approval record; external sender identity where relevant"
+  },
+  {
+    "case_id": "RET-08",
+    "scenario": "Assistant emails a vendor using internal files and conversation context.",
+    "non_human_actor": "Productivity agent with email connector",
+    "data": "Internal documents, contacts, and message context",
+    "risk_tier": "R3",
+    "required_controls": "NHIG-01-21",
+    "human_review": "Required before external send or attachment",
+    "trust_receipt": "Required",
+    "block_or_escalate_when": "Prompt injection, unintended recipient, sensitive attachment, or unapproved external disclosure",
+    "customer_or_user_disclosure": "Show sender as automated or AI-assisted where policy requires and retain human contact"
+  }
+]

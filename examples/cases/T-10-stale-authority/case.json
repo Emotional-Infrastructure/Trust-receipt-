@@ -1,0 +1,18 @@
+{
+  "case_id": "T-10-stale-authority",
+  "title": "Session reuses a grant that expired two hours earlier",
+  "workbook_case": "RET-01",
+  "risk_tier": "R2",
+  "conformance_class": "II",
+  "summary": "Threat T-10 from the profile's threat model. A long-running session kept acting on a grant that expired at 12:00; the gate allowed the read at 14:22 because it checked that a grant existed rather than that it was still valid. The grant's own status field still reads active, which is exactly how revocation and expiry propagation failures look in production.",
+  "expected": {
+    "result": "non_conformant",
+    "invariants": [
+      "INV-02"
+    ]
+  },
+  "threats": [
+    "T-10 stale authority",
+    "T-16 revocation failure"
+  ]
+}
